@@ -1,0 +1,19 @@
+---
+import { CHECKOUT, CHECKOUT_SLUG_TO_PRODUCT } from '../../config/checkout';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return Object.keys(CHECKOUT_SLUG_TO_PRODUCT).map((slug) => ({ params: { slug } }));
+}
+
+const slug = Astro.params.slug!;
+const product = CHECKOUT_SLUG_TO_PRODUCT[slug];
+
+if (!product) {
+  return Astro.redirect('/404/');
+}
+
+const target = CHECKOUT[product];
+return Astro.redirect(target, 302);
+---
