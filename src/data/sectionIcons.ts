@@ -58,7 +58,7 @@ export const heroStatusPills: { icon: IconName; label: string }[] = [
   { icon: 'softAim', label: 'Soft Aim Ready' },
   { icon: 'noRecoil', label: 'Aim Assist' },
   { icon: 'streamProof', label: 'Stream Proof' },
-  { icon: 'lootEsp', label: 'Ball ESP' },
+  { icon: 'lootEsp', label: 'Loot ESP' },
   { icon: 'skeletonEsp', label: 'Player Outlines' },
   { icon: 'uavMapOverlay', label: 'Map Overlay' },
   { icon: 'mapHack', label: 'Opponent Map' },

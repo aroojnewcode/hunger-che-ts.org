@@ -31,6 +31,7 @@ Disallow: /
 User-agent: CCBot
 Disallow: /
 
-Sitemap: https://reddead2cheats.net/sitemap-index.xml
+Sitemap: https://getrobruncheats.net/sitemap-index.xml
 
-# RSS: https://reddead2cheats.net/rss.xml
+# LLM site map: https://getrobruncheats.net/llms.txt
+# RSS: https://getrobruncheats.net/rss.xml

@@ -32,11 +32,11 @@ function linkifySupport(text: string): string {
     [/Reviews on \/reviews\//g, `Reviews on <a href="${ROUTES.reviews}">/reviews/</a>`],
     [/utilities comparison table/g, `<a href="${ROUTES.productsUtilities}">utilities comparison table</a>`],
     [
-      /Rockstar Anti-Cheat errors guide on the blog/g,
-      `<a href="/blog/eac-error/">Rockstar Anti-Cheat errors guide</a> on the blog`,
+      /Easy Anti-Cheat (EAC) errors guide on the blog/g,
+      `<a href="/blog/eac-error/">Easy Anti-Cheat (EAC) errors guide</a> on the blog`,
     ],
     [/spoofer guide/g, `<a href="/blog/hwid/">spoofer guide</a>`],
-    [/reddead2cheats\.net/g, `<a href="${ROUTES.home}">reddead2cheats.net</a>`],
+    [/getrobruncheats\.net/g, `<a href="${ROUTES.home}">getrobruncheats.net</a>`],
   ];
 
   let out = text;
@@ -117,7 +117,7 @@ function linkifySupport(text: string): string {
 
       <p class="support-guide__note">
         <strong>Still stuck?</strong> Join Discord from the cards above, open one ticket for the issue, and include
-        order ID, Windows version, Red Dead Redemption build, and a redacted error screenshot.
+        order ID, Windows version, ROB RUN build, and a redacted error screenshot.
       </p>
 
       <SeoRelatedLinks />

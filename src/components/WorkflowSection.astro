@@ -1,6 +1,7 @@
 ---
 import '../styles/workflow-section.css';
 import { t } from '../i18n';
+import { ROUTES } from '../utils/path';
 import { Button } from '@/components/starwind/button';
 
 const w = t.workflow;
@@ -60,7 +61,15 @@ const w = t.workflow;
             <li class:list={['workflow-step', `workflow-step--${i + 1}`]}>
               <span class="workflow-step__num">{item.num}</span>
               <div class="workflow-step__copy">
-                <h3 class="workflow-step__title">{item.title}</h3>
+                <h3 class="workflow-step__title">
+                  {i === 0 ? (
+                    <a href={ROUTES.status} class="underline-offset-2 hover:text-primary hover:underline">
+                      {item.title}
+                    </a>
+                  ) : (
+                    item.title
+                  )}
+                </h3>
                 <p class="workflow-step__desc">{item.desc}</p>
               </div>
             </li>

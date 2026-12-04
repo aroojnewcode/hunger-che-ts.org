@@ -1,6 +1,6 @@
 /** Checkout destinations keyed by internal product id (affiliate go links). */
 export const CHECKOUT_URLS = {
-  redDead2: 'https://zadeyo.com/products/red-dead-redemption-cheats?aff=UROOJ',
+  robRun: 'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Frobrun&sf=zadeyo',
   cloudDma: 'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Fcloud-dma&sf=zadeyo',
   skinChanger: 'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Fskin-changer&sf=zadeyo',
   hwidSpoofer: 'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Fhwid-spoofer&sf=zadeyo',
@@ -9,8 +9,8 @@ export const CHECKOUT_URLS = {
 
 /** Checkout paths → external product URLs (Node serve, CF _redirects, Astro middleware). */
 export const CHECKOUT_PATH_REDIRECTS = new Map([
-  ['/go/red-dead-2', CHECKOUT_URLS.redDead2],
-  ['/go/red-dead-2/', CHECKOUT_URLS.redDead2],
+  ['/go/rob-run', CHECKOUT_URLS.robRun],
+  ['/go/rob-run/', CHECKOUT_URLS.robRun],
   ['/go/cloud-dma', CHECKOUT_URLS.cloudDma],
   ['/go/cloud-dma/', CHECKOUT_URLS.cloudDma],
   ['/go/skin-changer', CHECKOUT_URLS.skinChanger],

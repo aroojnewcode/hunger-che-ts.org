@@ -1,10 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadDotEnv } from './load-env.mjs';
 
+loadDotEnv();
 const root = process.cwd();
 const dist = path.join(root, 'dist');
 const key = process.env.INDEXNOW_KEY?.trim();
-const host = process.env.INDEXNOW_HOST?.trim() || 'reddead2cheats.net';
+const host = process.env.INDEXNOW_HOST?.trim() || 'getrobruncheats.net';
 
 if (!key) {
   console.log('IndexNow: skipped (INDEXNOW_KEY not set).');

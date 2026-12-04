@@ -11,27 +11,35 @@ export function getAllBlogSlugs() {
   return blogPosts.map((p) => p.slug);
 }
 
+/** Posts that compete in search — companions use supportOf + noindex. */
+export function isIndexableBlogPost(post: (typeof blogPosts)[number]) {
+  return !post.supportOf;
+}
+
 export function getFeaturedBlogPost() {
-  return blogPosts.find((p) => p.featured) ?? blogPosts[0];
+  const featured = blogPosts.find((p) => p.featured && isIndexableBlogPost(p));
+  if (featured) return featured;
+  return blogPosts.find(isIndexableBlogPost) ?? blogPosts[0];
 }
 
 export function getNonFeaturedBlogPosts() {
   const featured = getFeaturedBlogPost();
-  return blogPosts.filter((p) => p.slug !== featured?.slug);
+  return blogPosts.filter((p) => p.slug !== featured?.slug && isIndexableBlogPost(p));
 }
 
 export function getFeaturedBlogPosts(limit = 3) {
   const featured = getFeaturedBlogPost();
-  const rest = blogPosts.filter((p) => p.slug !== featured?.slug);
-  return featured ? [featured, ...rest].slice(0, limit) : blogPosts.slice(0, limit);
+  const rest = blogPosts.filter((p) => p.slug !== featured?.slug && isIndexableBlogPost(p));
+  return featured ? [featured, ...rest].slice(0, limit) : rest.slice(0, limit);
 }
 
 export function getRelatedBlogPosts(slug: string, limit = 3) {
   const current = getBlogPost(slug);
   if (!current) return [];
 
-  const sameTag = blogPosts.filter((p) => p.slug !== slug && p.tag === current.tag);
-  const others = blogPosts.filter((p) => p.slug !== slug && p.tag !== current.tag);
+  const pool = blogPosts.filter((p) => p.slug !== slug && isIndexableBlogPost(p));
+  const sameTag = pool.filter((p) => p.tag === current.tag);
+  const others = pool.filter((p) => p.tag !== current.tag);
   return [...sameTag, ...others].slice(0, limit);
 }
 
@@ -53,6 +61,13 @@ export function getRelatedBlogPostsForProduct(relatedSlugs: string[], limit = 6)
 export function getBlogTags() {
   return [...new Set(blogPosts.map((p) => p.tag))].sort((a, b) => a.localeCompare(b));
 }
+
+export {
+  getEffectivePublishDate,
+  getEffectiveReadMinutes,
+  getEffectiveReadTime,
+} from './blog/meta';
+export { getBlogContextNote, getBlogEditorOutro } from './blog/context-notes';
 
 export function getBlogPostTimestamp(date: string) {
   return new Date(date).getTime();

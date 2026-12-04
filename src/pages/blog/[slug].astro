@@ -2,8 +2,17 @@
 import '../../styles/blog-pages.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n';
-import { getAllBlogSlugs, getBlogPost, getRelatedBlogPosts } from '../../data/blog';
+import {
+  getAllBlogSlugs,
+  getBlogContextNote,
+  getBlogEditorOutro,
+  getBlogPost,
+  getEffectivePublishDate,
+  getEffectiveReadTime,
+  getRelatedBlogPosts,
+} from '../../data/blog';
 import { pageTitle } from '../../config/seo';
+import { getBlogPostMeta } from '../../config/blogPostMeta';
 import {
   articleSchema,
   breadcrumbSchema,
@@ -37,6 +46,10 @@ if (!post) {
   return Astro.redirect('/blog/');
 }
 
+const postMeta = getBlogPostMeta(post.slug);
+const metaTitle = postMeta?.title ?? post.seoTitle ?? pageTitle(post.title);
+const metaDescription = postMeta?.description ?? post.desc;
+
 const postPath = `/blog/${post.slug}/`;
 const breadcrumbs = [
   { name: 'Home', path: '/' },
@@ -52,10 +65,10 @@ function linkify(text: string): string {
       const normalized = normalizeInternalPath(href);
       return `<a href="${normalized}">${label}</a>`;
     })
-    .replace(/(https:\/\/(?:reddead2cheats\.net|www\.reddead2cheats\.net)[^\s.,;)]*)/g, (_match, url: string) => {
-      const path = url.replace(/^https:\/\/(?:www\.)?reddead2cheats\.net/, '');
+    .replace(/(https:\/\/(?:getrobruncheats\.net|www\.getrobruncheats\.net)[^\s.,;)]*)/g, (_match, url: string) => {
+      const path = url.replace(/^https:\/\/(?:www\.)?getrobruncheats\.net/, '');
       const normalized = normalizeInternalPath(path);
-      const href = normalized.startsWith('http') ? normalized : `https://reddead2cheats.net${normalized}`;
+      const href = normalized.startsWith('http') ? normalized : `https://getrobruncheats.net${normalized}`;
       return `<a href="${href}">${url}</a>`;
     });
 }
@@ -66,7 +79,11 @@ function slugify(text: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 }
-const published = parseBlogDate(post.date);
+const displayDate = getEffectivePublishDate(post);
+const displayReadTime = getEffectiveReadTime(post);
+const contextNote = getBlogContextNote(post);
+const editorOutro = getBlogEditorOutro(post);
+const published = parseBlogDate(displayDate);
 const modified =
   Date.parse(STATUS_VERIFIED_ISO) > Date.parse(published) ? STATUS_VERIFIED_ISO : published;
 const postFaqs: SiteFaqItem[] | undefined = post.faqs?.map((item, i) => ({
@@ -87,7 +104,7 @@ const jsonLd = [
     image: post.image,
     datePublished: published,
     dateModified: modified,
-    authorName: post.author ?? 'Red Dead Redemption Cheats Editorial',
+    authorName: post.author ?? 'ROB RUN Cheats Editorial',
   }),
   breadcrumbSchema(breadcrumbs),
   ...(postFaqs?.length ? [faqPageSchema(postFaqs)] : []),
@@ -95,8 +112,8 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title={post.seoTitle ?? pageTitle(post.title)}
-  description={post.desc}
+  title={metaTitle}
+  description={metaDescription}
   ogType="article"
   ogImage={ogImage}
   ogImageAlt={post.imageAlt ?? post.title}
@@ -112,7 +129,12 @@ const jsonLd = [
     <div class="mx-auto max-w-6xl px-5">
       <Breadcrumbs items={breadcrumbs} />
 
-      <BlogPostTopBar post={post} class="mt-6" />
+      <BlogPostTopBar
+        post={post}
+        displayDate={displayDate}
+        displayReadTime={displayReadTime}
+        class="mt-6"
+      />
 
       <div class="blog-article__layout mt-4 grid gap-6 lg:grid-cols-[minmax(14rem,16.5rem)_minmax(0,1fr)] lg:items-start lg:gap-8 xl:grid-cols-[17.5rem_minmax(0,1fr)]">
         <BlogSidebar post={post} related={related} class="order-2 lg:order-1" />
@@ -121,7 +143,7 @@ const jsonLd = [
           <figure class="blog-article__hero">
             <ResponsiveImage
               src={post.image}
-              alt={post.imageAlt ?? `${post.title} — Red Dead Redemption Cheats ESP and soft aim gameplay screenshot`}
+              alt={post.imageAlt ?? `${post.title} — ROB RUN Cheats ESP and soft aim gameplay screenshot`}
               width={960}
               height={540}
               loading="eager"
@@ -130,16 +152,27 @@ const jsonLd = [
               class="w-full object-cover"
             />
             <figcaption class="sr-only">
-              {post.imageAlt ?? `Red Dead Redemption cheats gameplay screenshot for ${post.title}. Shop Lite, Pro or Elite at reddead2cheats.net.`}
+              {post.imageAlt ?? `ROB RUN cheats gameplay screenshot for ${post.title}. Shop Lite or Pro at getrobruncheats.net.`}
             </figcaption>
           </figure>
+
+          {post.supportOf && (
+            <p class="mb-4 rounded-lg border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
+              Primary guide:{' '}
+              <a href={post.supportOf} class="font-medium text-primary hover:underline">
+                {post.supportOf.replace(/^\/blog\/|\/$/g, '').replace(/-/g, ' ')}
+              </a>
+              . This URL is a short support article; search engines use the primary link as canonical.
+            </p>
+          )}
 
           <header class="blog-article__header">
             <h1 class="blog-article__title">{post.title}</h1>
             <p class="blog-article__lead">{post.desc}</p>
+            <p class="blog-article__context">{contextNote}</p>
             <p class="blog-article__byline">
               <Icon name="users" size={14} />
-              {post.author ?? 'Red Dead Redemption Cheats Editorial'}
+              {post.author ?? 'ROB RUN Cheats Editorial'}
               <span class="text-muted-foreground"> · Last verified {STATUS_VERIFIED_ISO}</span>
             </p>
           </header>
@@ -220,8 +253,10 @@ const jsonLd = [
             })}
           </Prose>
 
+          <p class="blog-article__outro">{editorOutro}</p>
+
           <nav class="blog-article__actions" aria-label="Continue reading">
-            <Button as="a" href={checkoutPath('redDead2')} variant="primary" aria-label={t.ui.checkoutAria}>
+            <Button as="a" href={checkoutPath('robRun')} variant="primary" aria-label={t.ui.checkoutAria}>
               Finish article checkout
               <Icon name="arrowRight" size={17} />
             </Button>

@@ -14,7 +14,7 @@ async function logoWithTransparentBg(inputPath) {
     .toBuffer({ resolveWithObject: true });
 
   const { width, height, channels } = info;
-  const threshold = 36;
+  const threshold = 28;
   for (let i = 0; i < data.length; i += channels) {
     const r = data[i];
     const g = data[i + 1];
@@ -27,24 +27,25 @@ async function logoWithTransparentBg(inputPath) {
   return sharp(data, { raw: { width, height, channels } }).png();
 }
 
-async function resizeLogo(pngPipeline, size, padding = 0.12) {
-  const inner = Math.round(size * (1 - padding * 2));
+/** Square favicon mark — slight overscale, center-cropped, then circular mask. */
+async function resizeLogo(pngPipeline, size, fill = 1.12) {
+  const inner = Math.round(size * fill);
   const mark = await pngPipeline
     .clone()
-    .resize(inner, inner, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .resize(inner, inner, { fit: 'cover', position: 'centre' })
     .png()
     .toBuffer();
 
-  return sharp({
-    create: {
-      width: size,
-      height: size,
-      channels: 4,
-      background: { r: 0, g: 0, b: 0, alpha: 0 },
-    },
-  })
-    .composite([{ input: mark, gravity: 'centre' }])
-    .png();
+  const inset = Math.max(0, Math.round((inner - size) / 2));
+  const square = await sharp(mark)
+    .extract({ left: inset, top: inset, width: size, height: size })
+    .png()
+    .toBuffer();
+
+  const maskSvg = `<svg width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}" fill="#fff"/></svg>`;
+  const mask = await sharp(Buffer.from(maskSvg)).resize(size, size).png().toBuffer();
+
+  return sharp(square).composite([{ input: mask, blend: 'dest-in' }]).png();
 }
 
 const base = await logoWithTransparentBg(src);
@@ -58,6 +59,7 @@ await base
 const sizes = [
   ['favicon-16.png', 16],
   ['favicon-32.png', 32],
+  ['favicon-48.png', 48],
   ['apple-touch-icon.png', 180],
   ['android-chrome-192.png', 192],
   ['android-chrome-512.png', 512],
@@ -98,13 +100,9 @@ const p32 = await (await resizeLogo(base, 32)).png().toBuffer();
 const p48 = await (await resizeLogo(base, 48)).png().toBuffer();
 writeFileSync(path.join(root, 'public/favicon.ico'), pngToIco([p16, p32, p48]));
 
-const mark512 = await base
-  .clone()
-  .resize(128, 128, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-  .png()
-  .toBuffer();
-const png64 = mark512.toString('base64');
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Red Dead Redemption Cheats">
+const mark128 = await (await resizeLogo(base, 128)).png().toBuffer();
+const png64 = mark128.toString('base64');
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="ROB RUN Cheats">
   <image href="data:image/png;base64,${png64}" width="128" height="128"/>
 </svg>
 `;

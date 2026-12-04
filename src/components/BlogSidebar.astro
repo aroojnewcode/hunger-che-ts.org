@@ -36,9 +36,9 @@ const toc = post.body
   }));
 
 const productLinks: { label: string; href: string; icon: IconName }[] = [
-  { label: 'Red Dead Redemption products hub', href: ROUTES.products, icon: 'sidebarHub' },
+  { label: 'ROB RUN products hub', href: ROUTES.products, icon: 'sidebarHub' },
   { label: 'How to buy guide', href: blogPostPath('buy-guide'), icon: 'sidebarElite' },
-  { label: 'Elite suite page', href: ROUTES.productsElite, icon: 'sidebarElite' },
+  { label: 'Pro tier page', href: ROUTES.productsPro, icon: 'sidebarElite' },
   { label: 'Skin unlock guide', href: blogPostPath('skins'), icon: 'sidebarSkin' },
   { label: 'HWID Spoofer page', href: productPath('hwid-spoofer'), icon: 'sidebarHwid' },
   { label: 'UGC recovery page', href: productPath('ugc'), icon: 'sidebarUgc' },
@@ -122,12 +122,12 @@ const productLinks: { label: string; href: string; icon: IconName }[] = [
     </ul>
     <Button
       as="a"
-      href={checkoutPath('redDead2')}
+      href={checkoutPath('robRun')}
       variant="primary"
       size="sm"
       class="blog-sidebar__cta mt-2.5 w-full min-w-0 justify-start"
       aria-label={t.ui.checkoutAria}
-      {...externalLinkProps(checkoutPath('red-dead-2'))}
+      {...externalLinkProps(checkoutPath('rob-run'))}
     >
       <span class="truncate">Open product checkout</span>
       <Icon name="arrowRight" size={16} class="shrink-0" />

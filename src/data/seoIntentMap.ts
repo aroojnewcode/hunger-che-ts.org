@@ -1,6 +1,6 @@
 /**
- * One primary URL per search intent — use on /products/red-dead-2-cheats/ and internal linking.
- * Secondary URLs should support (not compete with) the primary.
+ * One primary URL per search intent — use on hub pages and internal linking.
+ * Secondary URLs support the primary (many are noindex via blog `supportOf`).
  */
 export interface SeoIntentRow {
   intent: string;
@@ -12,82 +12,82 @@ export interface SeoIntentRow {
 
 export const SEO_INTENT_MAP: SeoIntentRow[] = [
   {
-    intent: 'Buy / transactional Red Dead Redemption cheats',
-    primaryPath: '/products/red-dead-2-cheats/elite/',
-    primaryLabel: 'Elite product page',
+    intent: 'Buy / transactional ROB RUN cheats',
+    primaryPath: '/products/rob-run-cheats/',
+    primaryLabel: 'Products hub',
     secondary: [
-      { path: '/products/red-dead-2-cheats/', label: 'Products hub' },
+      { path: '/products/rob-run-cheats/pro/', label: 'Pro soft aim' },
+      { path: '/products/rob-run-cheats/lite/', label: 'Lite ESP' },
       { path: '/blog/buy-guide/', label: 'Buy guide' },
+      { path: '/status/', label: 'Loader status' },
     ],
-    rule: 'Money intent lands on Elite; hub compares catalog SKUs only.',
+    rule: 'Money intent → hub or tier page; always check status before checkout.',
   },
   {
     intent: 'Safe / status / ban risk',
-    primaryPath: '/blog/are-red-dead-2-cheats-safe/',
-    primaryLabel: 'Are Red Dead Redemption cheats safe?',
+    primaryPath: '/blog/are-rob-run-cheats-safe/',
+    primaryLabel: 'Are ROB RUN cheats safe?',
     secondary: [
-      { path: '/blog/red-dead-2-anti-cheat-undetected/', label: 'Anti-cheat & EAC ban' },
-      { path: '/blog/undetected-red-dead-2-cheats/', label: 'Loader hygiene notes' },
+      { path: '/status/', label: 'Live status' },
+      { path: '/blog/patch-day/', label: 'Patch day' },
     ],
-    rule: 'Safety answers cite the safe guide; anti-cheat/loader posts deepen, not duplicate.',
+    rule: 'Undetected/anti-cheat support posts are noindex and canonical here.',
   },
   {
     intent: 'HWID / hardware ban recovery',
-    primaryPath: '/products/red-dead-2-cheats/hwid-spoofer/',
+    primaryPath: '/products/rob-run-cheats/hwid-spoofer/',
     primaryLabel: 'HWID Spoofer product',
     secondary: [
       { path: '/blog/hwid/', label: 'HWID setup guide' },
-      { path: '/products/red-dead-2-cheats/utilities/', label: 'Utilities hub' },
+      { path: '/products/rob-run-cheats/utilities/', label: 'Utilities hub' },
     ],
-    rule: 'Commercial HWID queries → product; how-to → blog; utilities hub for recovery context.',
+    rule: 'Commercial HWID queries → product; how-to → blog.',
   },
   {
     intent: 'Account / UGC recovery',
-    primaryPath: '/products/red-dead-2-cheats/ugc/',
+    primaryPath: '/products/rob-run-cheats/ugc/',
     primaryLabel: 'UGC product',
-    secondary: [
-      { path: '/products/red-dead-2-cheats/utilities/', label: 'Utilities hub' },
-    ],
-    rule: 'UGC buy intent stays on UGC; utilities page is the decision table.',
+    secondary: [{ path: '/products/rob-run-cheats/utilities/', label: 'Utilities hub' }],
+    rule: 'UGC buy intent stays on UGC.',
   },
   {
     intent: 'Aim assist / soft aim how-to',
     primaryPath: '/blog/aimbot/',
-    primaryLabel: 'Aimbot guide',
+    primaryLabel: 'Soft aim guide',
     secondary: [
       { path: '/blog/bones/', label: 'Bone priority' },
       { path: '/blog/fov/', label: 'FOV tuning' },
-      { path: '/blog/red-dead-2-aimbot-silent-magic-bullet/', label: 'Silent / magic bullet risks' },
+      { path: '/products/rob-run-cheats/pro/', label: 'Pro tier' },
     ],
-    rule: 'General aim → aimbot; bones/FOV are child topics; silent/magic is risk-only.',
+    rule: 'Silent/magic bullet post is noindex support only.',
   },
   {
     intent: 'ESP / wallhack how-to',
     primaryPath: '/blog/esp/',
     primaryLabel: 'ESP guide',
     secondary: [
-      { path: '/blog/red-dead-2-esp-wallhack/', label: 'Wallhack notes' },
-      { path: '/blog/red-dead-2-aimbot-esp-explained/', label: 'Aimbot + ESP overview' },
+      { path: '/blog/loot/', label: 'Loot ESP' },
+      { path: '/blog/map-overlay/', label: 'Map overlay' },
+      { path: '/products/rob-run-cheats/lite/', label: 'Lite tier' },
     ],
-    rule: 'ESP how-to → esp; wallhack is synonym support; overview is for beginners only.',
+    rule: 'Wallhack keyword post is noindex support; deep setup stays on /blog/esp/.',
   },
   {
     intent: 'Tier comparison / what to buy',
-    primaryPath: '/products/red-dead-2-cheats/elite/',
-    primaryLabel: 'Elite product page',
+    primaryPath: '/blog/lite-vs-pro/',
+    primaryLabel: 'Lite vs Pro',
     secondary: [
-      { path: '/blog/lite-vs-pro/', label: 'Legacy Lite vs Pro notes' },
-      { path: '/blog/elite/', label: 'Elite tier guide' },
-      { path: '/products/red-dead-2-cheats/', label: 'Products hub' },
+      { path: '/products/rob-run-cheats/', label: 'Products hub' },
+      { path: '/blog/buy-guide/', label: 'Checkout walkthrough' },
     ],
-    rule: 'Buy intent → Elite product; lite-vs-pro is historical support; shopping → products hub.',
+    rule: 'Legacy /elite/ URL redirects or noindexes here.',
   },
   {
-    intent: 'Non-cheat settings / FPS',
-    primaryPath: '/blog/settings/',
-    primaryLabel: 'Red Dead Redemption settings guide',
-    secondary: [],
-    rule: 'Keep as topical authority without forcing a cheat CTA in the first screen.',
+    intent: 'Loader status / patch day',
+    primaryPath: '/status/',
+    primaryLabel: 'Live status',
+    secondary: [{ path: '/blog/patch-day/', label: 'Patch-day checklist' }],
+    rule: 'Status is the single source of truth after EAC updates.',
   },
   {
     intent: 'Map overlay / minimap hack',
@@ -97,26 +97,26 @@ export const SEO_INTENT_MAP: SeoIntentRow[] = [
       { path: '/blog/esp/', label: 'ESP guide' },
       { path: '/blog/vehicles/', label: 'Vehicle ESP' },
     ],
-    rule: 'Map overlay intent stays on /blog/map-overlay/; ESP and vehicles support.',
+    rule: 'Map overlay intent stays on map-overlay guide.',
   },
   {
     intent: 'Money glitch / infinite cash',
     primaryPath: '/blog/money/',
     primaryLabel: 'Money glitch truth',
     secondary: [
-      { path: '/blog/dupe/', label: 'Dupe glitch' },
+      { path: '/blog/dupe/', label: 'Dupe myths' },
       { path: '/blog/loot/', label: 'Loot ESP' },
     ],
-    rule: 'Economy myths → money/dupe; loot ESP is the supported alternative.',
+    rule: 'Economy myths → education; loot ESP is the legit alternative.',
   },
   {
     intent: 'Free cheats / downloads',
     primaryPath: '/blog/free/',
     primaryLabel: 'Free cheats risks',
     secondary: [
-      { path: '/blog/are-red-dead-2-cheats-safe/', label: 'Safety guide' },
-      { path: '/blog/steam/', label: 'Steam PC compatibility' },
+      { path: '/blog/are-rob-run-cheats-safe/', label: 'Safety guide' },
+      { path: '/blog/buy-guide/', label: 'Official checkout' },
     ],
-    rule: 'Free-download intent lands on risk education, then safety/Steam.',
+    rule: 'Free-download intent → risk education, then safe checkout path.',
   },
 ];

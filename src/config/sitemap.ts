@@ -1,11 +1,11 @@
 import type { SitemapItem } from '@astrojs/sitemap';
-import { blogPosts } from '../data/blog';
+import { blogPosts, getEffectivePublishDate } from '../data/blog';
 import { CATALOG_SLUGS } from '../data/products';
 import { PRODUCT_BASE } from './site';
 import { parseBlogDate } from '../utils/schema';
 
 const blogLastmod = new Map(
-  blogPosts.map((post) => [`/blog/${post.slug}/`, parseBlogDate(post.date)] as const),
+  blogPosts.map((post) => [`/blog/${post.slug}/`, parseBlogDate(getEffectivePublishDate(post))] as const),
 );
 
 const catalogProductPaths = new Set(
@@ -24,7 +24,7 @@ export function sitemapSerialize(item: SitemapItem): SitemapItem | undefined {
     return undefined;
   }
 
-  // Keep hub + catalog products; drop legacy Lite / Pro / Unlock All detail URLs.
+  // Keep hub + catalog product detail pages only (see CATALOG_SLUGS).
   if (
     path.startsWith(PRODUCT_BASE) &&
     path !== PRODUCT_BASE &&

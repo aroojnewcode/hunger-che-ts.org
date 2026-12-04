@@ -20,21 +20,11 @@
     gap: 1.25rem;
   }
 
-  /* Products hub: 3 cards, then 2 centered */
+  /* Products hub + homepage shop — equal 3×2 card grid */
   .catalog-grid--products-hub {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-
-  .catalog-grid--products-hub > :nth-child(-n + 3) {
-    grid-column: span 2;
-  }
-
-  .catalog-grid--products-hub > :nth-child(4) {
-    grid-column: 2 / span 2;
-  }
-
-  .catalog-grid--products-hub > :nth-child(5) {
-    grid-column: 4 / span 2;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: stretch;
   }
 }
 

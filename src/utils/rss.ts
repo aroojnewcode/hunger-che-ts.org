@@ -33,9 +33,9 @@ export function buildRssFeed(): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Red Dead Redemption Cheats Blog</title>
+    <title>ROB RUN Cheats Blog</title>
     <link>${SITE_ORIGIN}/blog/</link>
-    <description>Red Dead Redemption cheat guides, patch notes, and setup walkthroughs from reddead2cheats.net.</description>
+    <description>ROB RUN cheat guides, patch notes, and setup walkthroughs from getrobruncheats.net.</description>
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${feedUrl}" rel="self" type="application/rss+xml" />

@@ -1,112 +1,133 @@
-/**
- * Unique titles/descriptions/h1 per route — aligned to high-intent Red Dead Redemption cheat SERPs.
- * Titles ~50–60 chars; descriptions ~140–155 chars.
- */
-
-export interface PageSeoEntry {
+/** * Unique titles, meta descriptions (≤150 chars), and on-page H1/H2 per route. * Aligned to ROB RUN cheat SERPs: ESP, aimbot, radar, loot ESP, EAC, HWID. */ export interface PageSeoEntry {
   title: string;
   description: string;
   h1: string;
+  /** Optional visible subheading (e.g. blog index). */ h2?: string;
 }
-
+export const META_DESC_MAX = 150;
 export const PAGE_SEO: Record<string, PageSeoEntry> = {
-  '/': {
-    title: 'Red Dead Redemption Cheats 2026 | ESP, Soft Aim & Spoofer',
+  "/": {
+    title: "ROB RUN Cheats 2026 | ESP, Aimbot & HWID Spoofer",
     description:
-      'Red Dead Redemption hacks and cheats: ESP, soft aim, HWID spoofer and UGC for Story and Red Dead Online on Steam PC. Check live status before checkout.',
-    h1: 'Red Dead Redemption Cheats',
+      "ROB RUN cheats for Steam PC—Lite ESP, Pro soft aim, spoofer and skin tools. Check live status, compare tiers, buy when the loader is online.",
+    h1: "ROB RUN Cheats & Hacks",
   },
-  '/products/red-dead-2-cheats/': {
-    title: 'Buy Red Dead Redemption Cheats 2026 | Hacks Elite & Spoofer',
+  "/products/rob-run-cheats/": {
+    title: "Buy ROB RUN Cheats | Lite ESP, Pro Aimbot & Spoofer",
     description:
-      'Buy Red Dead Redemption cheats: Elite ESP, soft aim, HWID spoofer, UGC and Cloud DMA for Steam PC. Check Rockstar patch status before checkout.',
-    h1: 'Buy Red Dead Redemption Cheats',
+      "Compare ROB RUN cheat tiers, Lite ESP, Pro soft aim, skin changer, HWID spoofer & UGC. Checkout and patch-day updates.",
+    h1: "Buy ROB RUN Cheats",
   },
-  '/products/red-dead-2-cheats/elite/': {
-    title: 'Buy Red Dead Redemption Elite Hacks | Full ESP & Aimbot',
+  "/products/rob-run-cheats/lite/": {
+    title: "ROB RUN Lite Cheats | ESP & Map Overlay",
     description:
-      'Buy Red Dead Redemption Elite hacks: ESP, soft aim, skin unlock and priority patch updates for Story, Red Dead Online and ranked play.',
-    h1: 'Red Dead Redemption Elite Hacks — Full Mod Menu & ESP Suite',
+      "ROB RUN Lite hacks: player ESP, map overlay and FOV camera for heists and cop chases. Entry tier without soft aim on Windows Steam.",
+    h1: "ROB RUN Lite Hacks, ESP & Map Overlay",
   },
-  '/products/red-dead-2-cheats/hwid-spoofer/': {
-    title: 'Red Dead Redemption HWID Spoofer | Reset Hardware Ban',
+  "/products/rob-run-cheats/pro/": {
+    title: "ROB RUN Pro Cheats | Soft Aim & ESP Suite",
     description:
-      'Buy a Red Dead Redemption HWID spoofer to rotate disk, MAC and GPU IDs after Rockstar Anti-Cheat flags your hardware. Portal setup and Discord support included.',
-    h1: 'Red Dead Redemption HWID Spoofer — Reset Hardware Ban on PC',
+      "ROB RUN Pro hacks: soft aim, aim assist and full Lite ESP on Windows Steam. Popular tier for heists, robber runs and PvP.",
+    h1: "ROB RUN Pro Hacks, Soft Aim & ESP",
   },
-  '/products/red-dead-2-cheats/ugc/': {
-    title: 'Red Dead Redemption UGC Tools | Account & Ban Recovery',
+  "/products/rob-run-cheats/unlock-all/": {
+    title: "ROB RUN Skin Changer | Local Cosmetic Preview",
     description:
-      'Buy Red Dead Redemption UGC unban tools for Steam holds, bans and restrictions—document cases, track status and rebuild access with structured appeals.',
-    h1: 'Red Dead Redemption UGC Tools — Account & Ban Recovery',
+      "Buy ROB RUN skin changer: preview skins and cosmetics locally on your client. Standalone checkout, see limits before you buy.",
+    h1: "ROB RUN Skin Changer & Unlock All",
   },
-  '/products/red-dead-2-cheats/utilities/': {
-    title: 'Red Dead Redemption Cheats Utilities | HWID Spoofer & UGC',
+  "/products/rob-run-cheats/hwid-spoofer/": {
+    title: "ROB RUN HWID Spoofer | Beat Easy Anti-Cheat HWID Ban",
     description:
-      'Buy Red Dead Redemption hacks utilities—compare HWID Spoofer vs UGC recovery use cases, feature lists and product pages. Skin unlock ships with Elite.',
-    h1: 'Red Dead Redemption Cheats Utilities — HWID Spoofer & UGC',
+      "Reset disk, MAC & GPU IDs after EAC hardware flags. ROB RUN HWID spoofer with portal setup guides and Discord support on getrobruncheats.net.",
+    h1: "ROB RUN HWID Spoofer, Reset Hardware Ban",
   },
-  '/blog/': {
-    title: 'Red Dead Redemption Cheats Guides | ESP Aimbot & Setup',
+  "/products/rob-run-cheats/ugc/": {
+    title: "ROB RUN UGC Tools | Account & Ban Appeal Help",
     description:
-      'Read Red Dead Redemption hacks buy guides—ESP, aimbot, FOV, HWID recovery after bans, and loader setup notes for Windows Steam.',
-    h1: 'Red Dead Redemption Cheat Guides — ESP, Aimbot & HWID Help',
+      "Organize Steam and EAC ban appeals with ROB RUN UGC recovery tools, case docs, status tracking & appeal workflows before you rebuy.",
+    h1: "ROB RUN UGC, Account Recovery & Appeals",
   },
-  '/forum/': {
-    title: 'Red Dead Redemption Cheats Forum | Setup & Patch Talk',
+  "/products/rob-run-cheats/utilities/": {
+    title: "ROB RUN Utilities | HWID Spoofer, UGC & Skin Unlock",
     description:
-      'Buyer Q&A for Red Dead Redemption on PC—ESP presets, loader issues, patch days, and picking a tier without drowning in jargon.',
-    h1: 'Red Dead Redemption Cheats Forum',
+      "Buy ROB RUN utility cheats: HWID spoofer vs UGC recovery, skin changer, feature lists & checkout links.",
+    h1: "ROB RUN Cheat Utilities, HWID & UGC",
   },
-  '/reviews/': {
-    title: 'Red Dead Redemption Cheats Reviews | Verified Ratings 2026',
+  "/blog/": {
+    title: "ROB RUN Cheat Guides 2026 | ESP, Aimbot & Setup",
     description:
-      'Buyer reviews for Red Dead Redemption Elite, HWID Spoofer and UGC—ratings and notes from customers after checkout on reddead2cheats.net.',
-    h1: 'Red Dead Redemption Cheats Reviews',
+      "ROB RUN hacks guides: aimbot vs ESP, loot radar, EAC patch day, HWID reset & checkout, written for Windows Steam buyers.",
+    h1: "ROB RUN Cheat & Hack Guides",
+    h2: "ESP, Aimbot & HWID Help",
   },
-  '/faq/': {
-    title: 'Red Dead Redemption Cheats FAQ | Setup & Ban Risk Before Buy',
+  "/forum/": {
+    title: "ROB RUN Cheats Forum | ESP, Tier & Patch Q&A",
     description:
-      'Red Dead Redemption hacks FAQ before you buy: Windows, Steam setup, Elite modules, ban risk, checkout delivery and HWID resets.',
-    h1: 'Red Dead Redemption Cheats FAQ',
+      "Community Q&A for ROB RUN on PC, ESP presets, soft aim smoothing, EAC errors, Lite vs Pro tiers and loader setup tips.",
+    h1: "ROB RUN Cheats Forum, Buyer Q&A",
   },
-  '/terms/': {
-    title: 'Red Dead Redemption Cheats Terms of Sale | License Refund Rules',
+  "/reviews/": {
+    title: "ROB RUN Cheats Reviews 2026 | Lite, Pro & Spoofer",
     description:
-      'Legal terms for purchasing Red Dead Redemption hacks licenses on reddead2cheats.net—delivery, personal-use limits, refunds, ban risk and acceptable use.',
-    h1: 'Red Dead Redemption Cheats Terms of Sale',
+      "Verified-style buyer notes for ROB RUN Lite, Pro, HWID spoofer & utilities after checkout, what worked, patch speed & support quality.",
+    h1: "ROB RUN Cheats Reviews & Ratings",
   },
-  '/about/': {
-    title: 'About Red Dead Redemption Cheats | Store and Support',
+  "/faq/": {
+    title: "ROB RUN Cheats FAQ | Ban Risk, EAC & Checkout",
     description:
-      'About Red Dead Redemption Cheats: buy Red Dead Redemption hacks for Story and Red Dead Online—tiers, utilities, patch-day loader updates and Discord support.',
-    h1: 'About Red Dead Redemption Cheats — Store & Support',
+      "Answers before you buy ROB RUN hacks: Windows setup, Steam-only play, ban risk, loader delivery, HWID spoofer use & refund rules.",
+    h1: "ROB RUN Cheats FAQ",
   },
-  '/support/': {
-    title: 'Red Dead Redemption Cheats Support | Loader & Checkout Help',
+  "/terms/": {
+    title: "ROB RUN Cheats Terms of Sale | License & Refunds",
     description:
-      'Red Dead Redemption hacks Discord support for loader errors, HWID Spoofer setup and checkout help. Open a ticket with your order ID, issue type and screenshots.',
-    h1: 'Red Dead Redemption Cheats Support',
+      "License terms for ROB RUN hack purchases, personal use, delivery, refunds, ban disclaimer and acceptable use on getrobruncheats.net.",
+    h1: "Terms of Sale",
   },
-  '/privacy/': {
-    title: 'Red Dead Redemption Cheats Privacy Policy | Cookies & Data',
+  "/about/": {
+    title: "About ROB RUN Cheats | getrobruncheats.net Store",
     description:
-      'Privacy policy for reddead2cheats.net—cookies, analytics, Discord ticket data, checkout partners, retention and your rights when browsing or purchasing.',
-    h1: 'Red Dead Redemption Cheats Privacy Policy',
+      "Who runs ROB RUN Cheats: tiered ESP & aimbot products, utilities, patch-day loader updates and 24/7 Discord buyer support.",
+    h1: "About ROB RUN Cheats",
+  },
+  "/status/": {
+    title: "Live Status | ROB RUN Cheats Loader Online",
+    description:
+      "Check whether ROB RUN Lite, Pro, skin changer, HWID spoofer and UGC tools are online before checkout or launch.",
+    h1: "Live status",
+  },
+  "/support/": {
+    title: "ROB RUN Cheats Support | Loader & Checkout Help",
+    description:
+      "Discord support for ROB RUN loaders, EAC init errors, HWID spoofer setup, missing portal access. Open a ticket with order ID ready.",
+    h1: "ROB RUN Cheats Support",
+  },
+  "/privacy/": {
+    title: "Privacy Policy | getrobruncheats.net",
+    description:
+      "How getrobruncheats.net uses cookies, analytics, Discord tickets and checkout partners, and what data we retain when you browse or buy.",
+    h1: "Privacy Policy",
+  },
+  "/404/": {
+    title: "Page Not Found | ROB RUN Cheats",
+    description:
+      "This page is missing. Head back to ROB RUN cheats, products, buy guides or support on getrobruncheats.net.",
+    h1: "Page not found",
   },
 };
-
 export function normalizeSeoPath(pathname: string): string {
-  let path = pathname || '/';
-  if (!path.startsWith('/')) path = `/${path}`;
-  if (path !== '/' && !path.endsWith('/')) path = `${path}/`;
+  let path = pathname || "/";
+  if (!path.startsWith("/")) path = `/${path}`;
+  if (path !== "/" && !path.endsWith("/")) path = `${path}/`;
   return path;
 }
-
 export function getPageSeoEntry(pathname: string): PageSeoEntry | undefined {
   return PAGE_SEO[normalizeSeoPath(pathname)];
 }
-
 export function getPageH1(pathname: string): string | undefined {
   return getPageSeoEntry(pathname)?.h1;
+}
+export function getPageH2(pathname: string): string | undefined {
+  return getPageSeoEntry(pathname)?.h2;
 }

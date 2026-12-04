@@ -1,39 +1,33 @@
-import { t } from '../i18n';
-import { checkoutForSlug, checkoutPath } from '../config/checkout';
-import type { IconName } from '../components/icons/types';
-import { gameplayImages } from './gameplayImages';
-
+import { t } from "../i18n";
+import { checkoutForSlug, checkoutPath } from "../config/checkout";
+import type { IconName } from "../components/icons/types";
+import { gameplayImages } from "./gameplayImages";
 export interface ProductSlide {
   src: string;
   alt: string;
   caption: string;
   captionDesc: string;
 }
-
 export interface ProductOverview {
   title: string;
   paragraphs: string[];
 }
-
 export interface AcquisitionStep {
   num: string;
   title: string;
   desc: string;
 }
-
 export interface ProductAcquisition {
   title: string;
   steps: AcquisitionStep[];
 }
-
 export interface SystemRequirement {
   icon: IconName;
   text: string;
 }
-
 export interface ProductPage {
   slug: string;
-  kind: 'tier' | 'utility';
+  kind: "tier" | "utility";
   badge: string;
   category?: string;
   tier?: string;
@@ -43,7 +37,7 @@ export interface ProductPage {
   desc: string;
   features: string[];
   more: number;
-  variant?: 'essential' | 'popular' | 'limited';
+  variant?: "essential" | "popular" | "limited";
   buyUrl: string;
   images: ProductSlide[];
   overview: ProductOverview;
@@ -52,100 +46,76 @@ export interface ProductPage {
   limitations: string;
   fullFeatures: string[];
   systemRequirements: SystemRequirement[];
-  about?: { type: 'h2' | 'p'; text: string }[];
-  body: { type: 'h2' | 'p'; text: string }[];
+  about?: { type: "h2" | "p"; text: string }[];
+  body: { type: "h2" | "p"; text: string }[];
   relatedBlogSlugs: string[];
 }
-
-/** Guides paired with each product detail page */
-export const productRelatedBlogSlugs: Record<string, string[]> = {
-  lite: [
-    'esp',
-    'mapOverlay',
-    'loot',
-    'vehicles',
-    'lite-vs-pro',
+/** Guides paired with each product detail page */ export const productRelatedBlogSlugs: Record<
+  string,
+  string[]
+> = {
+  lite: ["esp", "mapOverlay", "loot", "vehicles", "lite-vs-pro"],
+  pro: ["aimbot", "roles", "recoil", "bones", "fov"],
+  elite: ["features", "mapOverlay", "cameras", "steam", "elite"],
+  "hwid-spoofer": [
+    "hwid",
+    "eac-error",
+    "patch-day",
+    "rob-run-anti-cheat-undetected",
   ],
-  pro: [
-    'aimbot',
-    'roles',
-    'recoil',
-    'bones',
-    'fov',
-  ],
-  elite: [
-    'features',
-    'mapOverlay',
-    'cameras',
-    'steam',
-    'elite',
-  ],
-  'hwid-spoofer': [
-    'hwid',
-    'eac-error',
-    'patch-day',
-    'red-dead-2-anti-cheat-undetected',
-  ],
-  ugc: [
-    'eac-error',
-    'hwid',
-    'buy-guide',
-  ],
-  'unlock-all': [
-    'skins',
-    'features',
-    'stream-proof',
-  ],
+  ugc: ["eac-error", "hwid", "buy-guide"],
+  "unlock-all": ["skins", "features", "stream-proof"],
 };
-
-const productBase = '/products/red-dead-2-cheats/';
-
+const productBase = "/products/rob-run-cheats/";
 const defaultAcquisitionSteps: AcquisitionStep[] = [
   {
-    num: '01',
-    title: 'Review current status',
-    desc: 'Check the live status banner on reddead2cheats.net and Discord #status before purchase—especially after a Red Dead Redemption patch or client update.',
+    num: "01",
+    title: "Review current status",
+    desc: "Check the status line on getrobruncheats.net and Discord #status before purchase, especially after a ROB RUN patch or client update.",
   },
   {
-    num: '02',
-    title: 'Choose your access tier',
-    desc: 'Select Elite Red Dead Redemption hacks or the utility that matches your goal. Review the feature list before checkout via our secure checkout.',
+    num: "02",
+    title: "Choose your access tier",
+    desc: "Select Lite or Pro ROB RUN hacks, or the utility that matches your goal. Review the feature list before checkout via our checkout.",
   },
   {
-    num: '03',
-    title: 'Contact the team',
-    desc: 'Open Discord and confirm availability, Steam platform, and payment details with your order email ready.',
+    num: "03",
+    title: "Contact the team",
+    desc: "Open Discord and confirm availability, Steam platform, and payment details with your order email ready.",
   },
   {
-    num: '04',
-    title: 'Follow guided setup',
-    desc: 'Use only the operator portal, patch loader, and setup guide. Test in free roam or a private session, load presets, then play Story, Red Dead Online or PvP.',
+    num: "04",
+    title: "Follow guided setup",
+    desc: "Use only the operator portal, patch loader, and setup guide. Test in open city or a private session, load presets, then play heists, robber runs or PvP.",
   },
 ];
-
 function acquisitionFor(productName: string): ProductAcquisition {
-  return {
-    title: `How to get ${productName}`,
-    steps: defaultAcquisitionSteps,
-  };
+  return { title: `How to get ${productName}`, steps: defaultAcquisitionSteps };
 }
-
 const sharedGoodToKnow =
-  'Red Dead Redemption and Rockstar Anti-Cheat receive frequent updates, especially on major Red Dead Redemption patch days. Confirm module availability on the live status panel at reddead2cheats.net before you purchase or launch. Overlay behavior may differ between Story, Red Dead Online, PvP and free roam after patches.';
-
+  "ROB RUN and Easy Anti-Cheat (EAC) receive frequent updates, especially on major ROB RUN patch days. Confirm module availability on the live status panel at getrobruncheats.net before you purchase or launch. Overlay behavior may differ between heists, robber runs, PvP and open city after patches.";
 const sharedLimitations =
-  'Third-party software in Red Dead Redemption can violate Steam and Red Dead Redemption Terms of Service and lead to game bans, online bans or account action. You use this software at your own risk. Compatibility and availability can change after game, Rockstar Anti-Cheat, or Windows updates without notice.';
-
+  "Third-party software in ROB RUN can violate Steam and ROB RUN Terms of Service and lead to game bans, online bans or account action. You use this software at your own risk. Compatibility and availability can change after game, Easy Anti-Cheat (EAC), or Windows updates without notice.";
 const wtSystemRequirements: SystemRequirement[] = [
-  { icon: 'reqWindows', text: 'Supported 64-bit edition of Windows 10 or Windows 11.' },
-  { icon: 'reqSteam', text: 'Red Dead Redemption via Steam with latest patches applied.' },
-  { icon: 'reqSettings', text: 'Administrator access for loader installation and patch updates.' },
-  { icon: 'reqWifi', text: 'Stable internet connection for portal access and patch delivery.' },
-  { icon: 'reqCpu', text: 'A system that meets Red Dead Redemption published hardware requirements.' },
+  {
+    icon: "reqWindows",
+    text: "Supported 64-bit edition of Windows 10 or Windows 11.",
+  },
+  { icon: "reqSteam", text: "ROB RUN via Steam with latest patches applied." },
+  {
+    icon: "reqSettings",
+    text: "Administrator access for loader installation and patch updates.",
+  },
+  {
+    icon: "reqWifi",
+    text: "Stable internet connection for portal access and patch delivery.",
+  },
+  {
+    icon: "reqCpu",
+    text: "A system that meets ROB RUN published hardware requirements.",
+  },
 ];
-
 type GalleryKey = keyof typeof galleryRaw;
-
 const galleryRaw = {
   gpMapHack: {
     src: gameplayImages.mapOverlayIcon.src,
@@ -220,7 +190,6 @@ const galleryRaw = {
     captionDesc: gameplayImages.menuMisc.captionDesc,
   },
 };
-
 function slide(...keys: GalleryKey[]): ProductSlide[] {
   return keys.map((k) => {
     const item = galleryRaw[k];
@@ -232,318 +201,351 @@ function slide(...keys: GalleryKey[]): ProductSlide[] {
     };
   });
 }
-
 function slugFromHref(href: string): string {
-  const segment = href.replace(productBase, '').replace(/^\//, '').replace(/\/$/, '');
-  return segment || 'red-dead-2';
+  const segment = href
+    .replace(productBase, "")
+    .replace(/^\//, "")
+    .replace(/\/$/, "");
+  return segment || "rob-run";
 }
-
-const tierAbout: Record<string, ProductPage['about']> = {
+const tierAbout: Record<string, ProductPage["about"]> = {
   lite: [
     {
-      type: 'p',
-      text: 'Red Dead Redemption Lite is built for players who want information first. In Red Dead Redemption, knowing where opponents, flank lurkers and open space are before you commit wins more duels than raw aim—Lite gives you that edge without soft aim automation.',
+      type: "p",
+      text: "ROB RUN Lite is built for players who want information first. In ROB RUN, knowing where opponents, flank lurkers and open space are before you commit wins more duels than raw aim, Lite gives you that edge without soft aim automation.",
     },
-    { type: 'h2', text: 'Low-profile by design' },
+    { type: "h2", text: "Low-profile by design" },
     {
-      type: 'p',
-      text: 'Lite skips soft aim and automation modules entirely. Your gameplay looks natural while player ESP, radar overlay and FOV changer keep you informed. Stream-proof mode hides overlays from OBS capture for content creators.',
+      type: "p",
+      text: "Lite skips soft aim and automation modules entirely. Your gameplay looks natural while player ESP, radar overlay and FOV changer keep you informed. Stream-proof mode hides overlays from OBS capture for content creators.",
     },
   ],
   pro: [
     {
-      type: 'p',
-      text: 'Red Dead Redemption Pro is the sweet spot for players who compete often. Soft aim, aim assist and recoil helpers help you win attacking duels without obvious snap patterns—when you tune smoothing and FOV using our portal presets.',
+      type: "p",
+      text: "ROB RUN Pro is the sweet spot for players who compete often. Soft aim, aim assist and recoil helpers help you win attacking duels without obvious snap patterns, when you tune smoothing and FOV using our portal presets.",
     },
-    { type: 'h2', text: 'Match tools + awareness combined' },
+    { type: "h2", text: "Match tools + awareness combined" },
     {
-      type: 'p',
-      text: 'Pro inherits every Lite module and adds soft aim, target selector, shot timing and position-aware profiles. You read the play before it develops and finish with settings that stay human at default values.',
+      type: "p",
+      text: "Pro inherits every Lite module and adds soft aim, target selector, shot timing and position-aware profiles. You read the play before it develops and finish with settings that stay human at default values.",
     },
   ],
   elite: [
     {
-      type: 'p',
-      text: 'Red Dead Redemption Elite is the private build for players who want everything—loot farm helpers, combat assist, skin unlock, full ESP suite and direct developer support. Limited slots keep the build maintainable and patch cycles fast.',
+      type: "p",
+      text: "ROB RUN Elite is the private build for players who want everything, loot farm helpers, combat assist, skin unlock, full ESP suite and direct developer support. Limited slots keep the build maintainable and patch cycles fast.",
     },
-    { type: 'h2', text: 'Use Elite responsibly' },
+    { type: "h2", text: "Use Elite responsibly" },
     {
-      type: 'p',
-      text: 'Elite power demands disciplined profiles. Test in free roam first, start with portal conservative presets, and scale up over days—not minutes. Staff in Discord help Elite users tune before their first Story, Red Dead Online or Red Dead Online session.',
+      type: "p",
+      text: "Elite power demands disciplined profiles. Test in open city first, start with portal conservative presets, and scale up over days, not minutes. Staff in Discord help Elite users tune before their first heists, robber runs or online heists session.",
     },
   ],
 };
-
-const tierBodies: Record<string, ProductPage['body']> = {
+const tierBodies: Record<string, ProductPage["body"]> = {
   lite: [
-    { type: 'h2', text: 'Included modules' },
+    { type: "h2", text: "Included modules" },
     {
-      type: 'p',
-      text: 'Player ESP with distance and name tags, opponent positioning and stamina markers, AI and pressing-trigger highlights, radar overlay, FOV changer, and stream-safe overlay hiding. Config presets for Story, Red Dead Online, PvP and free roam ship in the portal—load before you queue.',
+      type: "p",
+      text: "Player ESP with distance and name tags, opponent positioning and stamina markers, AI and pressing-trigger highlights, radar overlay, FOV changer, and stream-safe overlay hiding. Config presets for heists, robber runs, PvP and open city ship in the portal, load before you queue.",
     },
-    { type: 'h2', text: 'Upgrade path' },
+    { type: "h2", text: "Upgrade path" },
     {
-      type: 'p',
-      text: 'Lite license holders can upgrade to Pro or Elite through the portal without losing config backups. Compare tiers on the main product page before checkout via our secure checkout.',
+      type: "p",
+      text: "Lite license holders can upgrade to Pro through the portal without losing config backups. Compare tiers on the main product page before checkout via our checkout.",
     },
   ],
   pro: [
-    { type: 'h2', text: 'Soft aim and aim assist' },
+    { type: "h2", text: "Soft aim and aim assist" },
     {
-      type: 'p',
-      text: 'Soft aim, aim assist and shot prediction with curve and power helpers, target selector and per-weapon profiles for rifle, SMG, shotgun and pistol. Smoothing and FOV limits keep shots natural in Story and Red Dead Online. Start with portal presets, not max sliders.',
+      type: "p",
+      text: "Soft aim, aim assist and shot prediction with curve and power helpers, target selector and per-weapon profiles for rifle, SMG, shotgun and pistol. Smoothing and FOV limits keep shots natural in heists and cop chases. Start with portal presets, not max sliders.",
     },
-    { type: 'h2', text: 'Recommended pairing' },
+    { type: "h2", text: "Recommended pairing" },
     {
-      type: 'p',
-      text: 'Pro is the most popular tier at reddead2cheats.net—enough combat assist for busy Story and Red Dead Online queues without Elite slot limits. Pair with our soft aim guide in the blog before your first session.',
+      type: "p",
+      text: "Pro is the most popular tier at getrobruncheats.net, enough combat assist for busy heists and cop chases queues. Pair with our soft aim guide in the blog before your first session.",
     },
   ],
   elite: [
-    { type: 'h2', text: 'Full assist and progression suite' },
+    { type: "h2", text: "Full assist and progression suite" },
     {
-      type: 'p',
-      text: 'Loot farm helpers, combat assist, skin unlock and the full ESP suite with enemy and map alerts. Use free roam or a private session before live Story or Red Dead Online play—Elite power requires disciplined profiles, not rage settings.',
+      type: "p",
+      text: "Loot farm helpers, combat assist, skin unlock and the full ESP suite with enemy and map alerts. Use open city or a private session before live Story or online heists play, Elite power requires disciplined profiles, not rage settings.",
     },
-    { type: 'h2', text: 'Availability' },
+    { type: "h2", text: "Availability" },
     {
-      type: 'p',
-      text: 'Elite shows as limited slots on the status banner. Open a Discord ticket if checkout is gated—staff confirm slot availability before purchase.',
-    },
-  ],
-};
-
-const utilityBodies: Record<string, ProductPage['body']> = {
-  'hwid-spoofer': [
-    { type: 'h2', text: 'When you need it' },
-    {
-      type: 'p',
-      text: 'Use when fresh Steam accounts fail instantly on one PC but work elsewhere—classic hardware ban enforcement after an game ban action. Do not use for account-only bans; see [UGC](/products/red-dead-2-cheats/ugc/) instead.',
-    },
-    { type: 'h2', text: 'Full workflow' },
-    {
-      type: 'p',
-      text: 'Restore point, driver cleanup, spoof application, cold reboot, identifier verification, then conservative cheat profile before joining a match. Full checklist ships in the portal and in our HWID blog guide.',
-    },
-  ],
-  'ugc': [
-    { type: 'h2', text: 'What UGC covers' },
-    {
-      type: 'p',
-      text: 'UGC (Unban & Governance Control) is an appeal workspace for Steam restrictions, Rockstar Anti-Cheat and online bans, trade holds and security flags. Build custom workflows, automate dispute steps and track case status from one dashboard—not a guaranteed unban service.',
-    },
-    { type: 'h2', text: 'Realistic expectations' },
-    {
-      type: 'p',
-      text: 'Some game bans cannot be reversed. UGC organizes evidence and follow-ups for Rockstar review. Pair with [HWID Spoofer](/products/red-dead-2-cheats/hwid-spoofer/) when hardware is flagged, or a new account when reputation is burned.',
-    },
-  ],
-  'unlock-all': [
-    { type: 'h2', text: 'Local preview only' },
-    {
-      type: 'p',
-      text: 'Skins display on your client for testing and content creation. Other players in the match see your actual inventory, not preview skins.',
-    },
-    { type: 'h2', text: 'Included with Elite' },
-    {
-      type: 'p',
-      text: 'Skin unlock ships inside the Elite tier. Buy standalone here if you want cosmetic preview without full match-assist modules.',
+      type: "p",
+      text: "Elite shows as limited slots on the status banner. Open a Discord ticket if checkout is gated, staff confirm slot availability before purchase.",
     },
   ],
 };
-
+const utilityBodies: Record<string, ProductPage["body"]> = {
+  "hwid-spoofer": [
+    { type: "h2", text: "When you need it" },
+    {
+      type: "p",
+      text: "Use when fresh Steam accounts fail instantly on one PC but work elsewhere, classic hardware ban enforcement after an game ban action. Do not use for account-only bans; see [UGC](/products/rob-run-cheats/ugc/) instead.",
+    },
+    { type: "h2", text: "Full workflow" },
+    {
+      type: "p",
+      text: "Restore point, driver cleanup, spoof application, cold reboot, identifier verification, then conservative cheat profile before joining a match. Full checklist ships in the portal and in our HWID blog guide.",
+    },
+  ],
+  ugc: [
+    { type: "h2", text: "What UGC covers" },
+    {
+      type: "p",
+      text: "UGC (Unban & Governance Control) is an appeal workspace for Steam restrictions, Easy Anti-Cheat (EAC) and online bans, trade holds and security flags. Build custom workflows, automate dispute steps and track case status from one dashboard, not a guaranteed unban service.",
+    },
+    { type: "h2", text: "Realistic expectations" },
+    {
+      type: "p",
+      text: "Some game bans cannot be reversed. UGC organizes evidence and follow-ups for Kefir review. Pair with [HWID Spoofer](/products/rob-run-cheats/hwid-spoofer/) when hardware is flagged, or a new account when reputation is burned.",
+    },
+  ],
+  "unlock-all": [
+    { type: "h2", text: "Local preview only" },
+    {
+      type: "p",
+      text: "Skins display on your client for testing and content creation. Other players in the match see your actual inventory, not preview skins.",
+    },
+    { type: "h2", text: "Standalone skin changer" },
+    {
+      type: "p",
+      text: "Buy standalone here if you want cosmetic preview without Lite or Pro match-assist modules.",
+    },
+  ],
+};
 const productContent: Record<
   string,
-  Pick<ProductPage, 'overview' | 'images' | 'fullFeatures' | 'goodToKnow' | 'limitations' | 'systemRequirements'>
+  Pick<
+    ProductPage,
+    | "overview"
+    | "images"
+    | "fullFeatures"
+    | "goodToKnow"
+    | "limitations"
+    | "systemRequirements"
+  >
 > = {
   lite: {
-    images: slide('gpPlayerEsp', 'gpMapHack', 'gpMenuVisuals', 'gpMenuWorld'),
+    images: slide("gpMenuVisuals", "gpPlayerEsp", "gpMapHack", "gpMenuWorld"),
     goodToKnow: sharedGoodToKnow,
     limitations: sharedLimitations,
     systemRequirements: wtSystemRequirements,
     fullFeatures: [
-      'Player ESP & role outline boxes',
-      'Auto-spot & flank player tags',
-      'Player, enemy & map markers',
-      'Held-position & skill labels',
-      'Radar overlay overlay',
-      'Streamproof overlay mode',
-      'Distance readouts',
-      'Team color filter',
-      'Opponent pressure alerts',
-      'FOV changer',
-      'Story / Red Dead Online preset config',
-      'PvP / free roam preset config',
-      'Cloud config backup',
-      'Patch auto-updater',
+      "Player ESP & role outline boxes",
+      "Auto-spot & flank player tags",
+      "Player, enemy & map markers",
+      "Held-position & skill labels",
+      "Radar overlay overlay",
+      "Streamproof overlay mode",
+      "Distance readouts",
+      "Team color filter",
+      "Opponent pressure alerts",
+      "FOV changer",
+      "Story / online heists preset config",
+      "PvP / open city preset config",
+      "Cloud config backup",
+      "Patch auto-updater",
     ],
     overview: {
-      title: 'Built around a clear Red Dead Redemption awareness workflow',
+      title: "Built around a clear ROB RUN awareness workflow",
       paragraphs: [
-        'Red Dead Redemption Lite focuses on player ESP, player & NPC outlines, map markers, radar overlay and FOV changer—everything you need to read the match and find space without soft aim automation. Modules are grouped in the portal so you can tune distance, colors, and stream-proof mode before you queue.',
-        'Lite is the entry path for Story, Red Dead Online and free roam players who want awareness with minimal report risk. No soft aim, no automation helpers—just readable overlays maintained every patch at reddead2cheats.net.',
+        "ROB RUN Lite focuses on player ESP, player & NPC outlines, map markers, radar overlay and FOV changer, everything you need to read the match and find space without soft aim automation. Modules are grouped in the portal so you can tune distance, colors, and stream-proof mode before you queue.",
+        "Lite is the entry path for heists, robber runs and open city players who want awareness with minimal report risk. No soft aim, no automation helpers, just readable overlays maintained every patch at getrobruncheats.net.",
       ],
     },
   },
   pro: {
-    images: slide('gpScripts', 'gpMenuAimbot', 'gpMapHack', 'gpPlayerEsp'),
+    images: slide("gpMenuAimbot", "gpScripts", "gpAutoKill", "gpPlayerEsp"),
     goodToKnow: sharedGoodToKnow,
     limitations: sharedLimitations,
     systemRequirements: wtSystemRequirements,
     fullFeatures: [
-      'All Lite ESP & radar overlay modules',
-      'Soft aim with smoothing',
-      'Aim assist & curve helper',
-      'Shot prediction & timing assist',
-      'Target selector',
-      'Position-specific profiles',
-      'Recoil control assist helper',
-      'FOV circle drawing',
-      'Smoothing & delay tuning',
-      'Silent-safe default presets',
-      'Opponent press alerts',
-      'free roam test profile',
-      'Cloud config backup',
-      'Patch auto-updater',
-      'Discord operator support',
+      "All Lite ESP & radar overlay modules",
+      "Soft aim with smoothing",
+      "Aim assist & curve helper",
+      "Shot prediction & timing assist",
+      "Target selector",
+      "Position-specific profiles",
+      "Recoil control assist helper",
+      "FOV circle drawing",
+      "Smoothing & delay tuning",
+      "Silent-safe default presets",
+      "Opponent press alerts",
+      "open city test profile",
+      "Cloud config backup",
+      "Patch auto-updater",
+      "Discord operator support",
     ],
     overview: {
-      title: 'Built around a clear Red Dead Redemption match workflow',
+      title: "Built around a clear ROB RUN match workflow",
       paragraphs: [
-        'Red Dead Redemption Pro adds soft aim, aim assist, recoil helpers and weapon profiles on top of every Lite module. Per-role profiles, smoothing and activation keys live in one match tab—tuned for Story and Red Dead Online when you start with portal presets, not max sliders.',
-        'Pro is the most popular tier: enough assist for busy Story and Red Dead Online queues without Elite slot limits. Target selector and aim assist keep you clinical in the box while settings stay human at default values.',
+        "ROB RUN Pro adds soft aim, aim assist, recoil helpers and weapon profiles on top of every Lite module. Per-role profiles, smoothing and activation keys live in one match tab, tuned for heists and cop chases when you start with portal presets, not max sliders.",
+        "Pro is the most popular tier: enough assist for busy heists and cop chases queues. Target selector and aim assist keep you clinical in the box while settings stay human at default values.",
       ],
     },
   },
   elite: {
-    images: slide('gpAutoKill', 'gpFarmBot', 'gpMenuVisuals', 'gpMenuAimbot', 'gpMenuMisc'),
+    images: slide(
+      "gpAutoKill",
+      "gpFarmBot",
+      "gpMenuVisuals",
+      "gpMenuAimbot",
+      "gpMenuMisc",
+    ),
     goodToKnow: sharedGoodToKnow,
     limitations: sharedLimitations,
     systemRequirements: wtSystemRequirements,
     fullFeatures: [
-      'All Lite + Pro modules',
-      'Loot farm helpers',
-      'Loot farm route pathing',
-      'Auto pack & reward tracker',
-      'Match assist',
-      'Auto finish helper',
-      'Full ESP suite',
-      'Event & promo alerts',
-      'Vision & proximity detector',
-      'Skin unlock (Unlock All)',
-      'Priority patch queue',
-      'Direct dev Discord support',
-      'Elite conservative presets',
-      'Cloud config backup',
-      'Patch auto-updater',
-      'Private slot access',
+      "All Lite + Pro modules",
+      "Loot farm helpers",
+      "Loot farm route pathing",
+      "Auto pack & reward tracker",
+      "Match assist",
+      "Auto finish helper",
+      "Full ESP suite",
+      "Event & promo alerts",
+      "Vision & proximity detector",
+      "Skin unlock (Unlock All)",
+      "Priority patch queue",
+      "Direct dev Discord support",
+      "Elite conservative presets",
+      "Cloud config backup",
+      "Patch auto-updater",
+      "Private slot access",
     ],
     overview: {
-      title: 'Built around a full Red Dead Redemption operator workflow',
+      title: "Built around a full ROB RUN operator workflow",
       paragraphs: [
-        'Elite tier is the top match package on this site—every Lite and Pro module plus loot farm helpers, skin unlock, priority patch delivery and the full ESP suite.',
-        'Elite slots are limited so patch cycles stay fast and builds stay maintainable. Direct dev support in Discord helps you tune conservative profiles before joining Story or Red Dead Online matches. Check the status banner on reddead2cheats.net before purchase.',
+        "Elite tier is the top match package on this site, every Lite and Pro module plus loot farm helpers, skin unlock, priority patch delivery and the full ESP suite.",
+        "Elite slots are limited so patch cycles stay fast and builds stay maintainable. Direct dev support in Discord helps you tune conservative profiles before joining Story or online heists matches. Check the status banner on getrobruncheats.net before purchase.",
       ],
     },
   },
-  'hwid-spoofer': {
-    images: slide('gpMapHack', 'gpPlayerEsp', 'gpZoomHack'),
+  "hwid-spoofer": {
+    images: slide("gpMenuVisuals", "gpGroundEsp", "gpMenuMisc"),
     goodToKnow:
-      'Run the compatibility scan in the portal before spoofing. Create a Windows restore point first. Verify identifiers changed after a cold reboot before launching Red Dead Redemption.',
+      "Run the compatibility scan in the portal before spoofing. Create a Windows restore point first. Verify identifiers changed after a cold reboot before launching ROB RUN.",
     limitations:
-      'Spoofing does not help account-only bans. Never stack two spoof tools. Shared or work PCs may not be suitable. You accept all risk from driver-level changes.',
+      "Spoofing does not help account-only bans. Never stack two spoof tools. Shared or work PCs may not be suitable. You accept all risk from driver-level changes.",
     systemRequirements: [
-      { icon: 'reqWindows', text: 'Windows 10 or 11 64-bit with administrator access.' },
-      { icon: 'reqRestorePoint', text: 'Ability to create a system restore point before running.' },
-      { icon: 'reqShieldGuide', text: 'Follow the portal setup guide before launching Red Dead Redemption after spoofing.' },
-      { icon: 'reqWifi', text: 'Stable connection for portal verification tools.' },
+      {
+        icon: "reqWindows",
+        text: "Windows 10 or 11 64-bit with administrator access.",
+      },
+      {
+        icon: "reqRestorePoint",
+        text: "Ability to create a system restore point before running.",
+      },
+      {
+        icon: "reqShieldGuide",
+        text: "Follow the portal setup guide before launching ROB RUN after spoofing.",
+      },
+      {
+        icon: "reqWifi",
+        text: "Stable connection for portal verification tools.",
+      },
     ],
     fullFeatures: [
-      'Disk serial profile tools',
-      'MAC address rotation',
-      'Restore point checklist',
-      'Compatibility scan',
-      'Driver conflict detection',
-      'Post-spoof verification',
-      'Identifier diff report',
-      'Cold reboot guide',
-      'Portal step-by-step workflow',
-      'Discord recovery support',
+      "Disk serial profile tools",
+      "MAC address rotation",
+      "Restore point checklist",
+      "Compatibility scan",
+      "Driver conflict detection",
+      "Post-spoof verification",
+      "Identifier diff report",
+      "Cold reboot guide",
+      "Portal step-by-step workflow",
+      "Discord recovery support",
     ],
     overview: {
-      title: 'Built around a clear hardware recovery workflow',
+      title: "Built around a clear hardware recovery workflow",
       paragraphs: [
-        'This Red Dead Redemption HWID spoofer helps players recover when Rockstar Anti-Cheat flags PC hardware but the Steam account is still clean. Disk and MAC profile tools ship with a restore-point checklist, compatibility scan, and post-spoof verification steps.',
-        'Use this path when fresh accounts fail instantly on one machine but work elsewhere—not for account-only bans. After spoofing, load a conservative cheat profile from reddead2cheats.net before joining a match.',
+        "This ROB RUN HWID spoofer helps players recover when Easy Anti-Cheat (EAC) flags PC hardware but the Steam account is still clean. Disk and MAC profile tools ship with a restore-point checklist, compatibility scan, and post-spoof verification steps.",
+        "Use this path when fresh accounts fail instantly on one machine but work elsewhere, not for account-only bans. After spoofing, load a conservative cheat profile from getrobruncheats.net before joining a match.",
       ],
     },
   },
   ugc: {
-    images: slide('gpMapHack', 'gpPlayerEsp', 'gpZoomHack'),
+    images: slide("gpMenuVisuals", "gpPlayerEsp", "gpGroundEsp"),
     goodToKnow:
-      'Gather order email, platform account details and restriction screenshots before opening a ticket. UGC structures appeals—it does not bypass platform review.',
+      "Gather order email, platform account details and restriction screenshots before opening a ticket. UGC structures appeals, it does not bypass platform review.",
     limitations:
-      'UGC does not guarantee account restoration. Results vary by case type. Permanent game bans may require a new account path instead of appeal.',
+      "UGC does not guarantee account restoration. Results vary by case type. Permanent game bans may require a new account path instead of appeal.",
     systemRequirements: [
-      { icon: 'reqMailOrder', text: 'Order email used at checkout on reddead2cheats.net.' },
-      { icon: 'reqShieldAccount', text: 'Account details and ban or restriction notification if available.' },
-      { icon: 'reqWifiPortal', text: 'Internet access for Discord support and case dashboard.' },
+      {
+        icon: "reqMailOrder",
+        text: "Order email used at checkout on getrobruncheats.net.",
+      },
+      {
+        icon: "reqShieldAccount",
+        text: "Account details and ban or restriction notification if available.",
+      },
+      {
+        icon: "reqWifiPortal",
+        text: "Internet access for Discord support and case dashboard.",
+      },
     ],
     fullFeatures: [
-      'Custom appeal workflows',
-      'Restriction dispute automation',
-      'Case documentation templates',
-      'Status tracking dashboard',
-      'Identity verification guide',
-      'Evidence upload structure',
-      'Timeline tracker',
-      'Follow-up response templates',
-      'Multi-platform support',
+      "Custom appeal workflows",
+      "Restriction dispute automation",
+      "Case documentation templates",
+      "Status tracking dashboard",
+      "Identity verification guide",
+      "Evidence upload structure",
+      "Timeline tracker",
+      "Follow-up response templates",
+      "Multi-platform support",
     ],
     overview: {
-      title: 'Built around account recovery and appeal workflows',
+      title: "Built around account recovery and appeal workflows",
       paragraphs: [
-        'UGC (Unban & Governance Control) is our Red Dead Redemption account recovery workspace—structured appeal workflows for Steam holds, game ban actions and platform restrictions, not instant unban guarantees.',
-        'Build custom dispute paths, track case status and rebuild your presence with smart restriction-management tools. Support walks you through each step via Discord when you need hands-on help.',
+        "UGC (Unban & Governance Control) is our ROB RUN account recovery workspace, structured appeal workflows for Steam holds, game ban actions and platform restrictions, not instant unban guarantees.",
+        "Build custom dispute paths, track case status and rebuild your presence with smart restriction-management tools. Support walks you through each step via Discord when you need hands-on help.",
       ],
     },
   },
-  'unlock-all': {
-    images: slide('gpSkinChanger', 'gpPlayerEsp', 'gpMapHack'),
+  "unlock-all": {
+    images: slide("gpSkinChanger", "gpMenuVisuals", "gpPlayerEsp"),
     goodToKnow:
-      'Unlock All previews skins locally on your client. Other players in the match see your real inventory—not preview skins. Included with Elite tier.',
+      "Unlock All previews skins locally on your client. Other players in the match see your real inventory, not preview skins.",
     limitations:
-      'Local preview only—does not modify Steam inventory or store state. Other players cannot see previewed kits, accessories or emotes.',
+      "Local preview only, does not modify Steam inventory or store state. Other players cannot see previewed kits, accessories or emotes.",
     systemRequirements: wtSystemRequirements,
     fullFeatures: [
-      'Skin swap',
-      'Default & alternate skin preview',
-      'Training dummy & preview skins',
-      'Emote & accessory preview',
-      'Map & HUD theme',
-      'HUD & overlay theme',
-      'Skin search & catalog',
-      'Favorites list',
-      'Squad loadout export',
+      "Skin swap",
+      "Default & alternate skin preview",
+      "Training dummy & preview skins",
+      "Emote & accessory preview",
+      "Map & HUD theme",
+      "HUD & overlay theme",
+      "Skin search & catalog",
+      "Favorites list",
+      "Squad loadout export",
     ],
     overview: {
-      title: 'Built around a local cosmetic preview workflow',
+      title: "Built around a local cosmetic preview workflow",
       paragraphs: [
-        'This skin unlock / Unlock All utility lets you browse character skins and cosmetics locally in Red Dead Redemption—searchable catalog, favorites, and squad loadout export without modifying live Steam purchases.',
-        'Skins display on your client for testing and content creation. Other players see your actual inventory, not preview skins. Included free with Elite; available standalone for cosmetic preview without match-assist modules.',
+        "This skin unlock / Unlock All utility lets you browse character skins and cosmetics locally in ROB RUN, searchable catalog, favorites, and squad loadout export without modifying live Steam purchases.",
+        "Skins display on your client for testing and content creation. Other players see your actual inventory, not preview skins. Available standalone for cosmetic preview without match-assist modules.",
       ],
     },
   },
 };
-
 function buildTierPages(): ProductPage[] {
   return t.cheats.items.map((cheat) => {
     const slug = slugFromHref(cheat.href);
     const content = productContent[slug];
-    const displayName = cheat.name === 'Lite' ? 'Red Dead Redemption Lite' : cheat.name === 'Pro' ? 'Red Dead Redemption Pro' : 'Red Dead Redemption Elite';
+    const displayName =
+      cheat.name === "Lite" ? "ROB RUN Lite" : "ROB RUN Pro";
     return {
       slug,
-      kind: 'tier',
+      kind: "tier",
       badge: cheat.badge,
       tier: cheat.tier,
       name: cheat.name,
@@ -567,7 +569,6 @@ function buildTierPages(): ProductPage[] {
     };
   });
 }
-
 function buildUtilityPages(): ProductPage[] {
   return t.products.items
     .filter((p) => p.href !== productBase)
@@ -576,7 +577,7 @@ function buildUtilityPages(): ProductPage[] {
       const content = productContent[slug];
       return {
         slug,
-        kind: 'utility',
+        kind: "utility",
         badge: product.badge,
         category: product.category,
         name: product.title,
@@ -598,135 +599,128 @@ function buildUtilityPages(): ProductPage[] {
       };
     });
 }
-
-export const productPages: ProductPage[] = [...buildTierPages(), ...buildUtilityPages()];
-
-export const cheatPages = productPages.filter((p) => p.kind === 'tier');
-
-/** Indexable product detail pages — Elite + utilities. */
-export const CATALOG_SLUGS = ['elite', 'hwid-spoofer', 'ugc'] as const;
-
+export const productPages: ProductPage[] = [
+  ...buildTierPages(),
+  ...buildUtilityPages(),
+];
+export const cheatPages = productPages.filter((p) => p.kind === "tier");
+/** Indexable product detail pages, tiers + utilities. */ export const CATALOG_SLUGS =
+  ["lite", "pro", "unlock-all", "hwid-spoofer", "ugc"] as const;
 export type CatalogSlug = (typeof CATALOG_SLUGS)[number];
-
 export const catalogProducts: ProductPage[] = CATALOG_SLUGS.map((slug) => {
   const page = productPages.find((p) => p.slug === slug);
   if (!page) throw new Error(`Missing catalog product: ${slug}`);
   return page;
 });
-
-/** Homepage / hub shop cards — Lite & Pro share Elite product + checkout links. */
-export interface ShopCard {
-  id: 'lite' | 'pro' | 'hwid-spoofer' | 'ugc' | 'cloud-dma';
+/** Homepage / hub shop cards. */ export interface ShopCard {
+  id: "lite" | "pro" | "skin-changer" | "hwid-spoofer" | "ugc" | "cloud-dma";
   eyebrow: string;
   title: string;
   desc: string;
+  /** Product detail page (Details link). Never a /go/ checkout hop. */
   href: string;
   buyUrl: string;
   buyLabel: string;
-  accent?: 'popular' | 'utility';
+  accent?: "popular" | "utility";
 }
-
-const eliteHref = `${productBase}elite/`;
-const eliteBuy = checkoutPath('redDead2');
-
+const liteHref = `${productBase}lite/`;
+const proHref = `${productBase}pro/`;
+const skinHref = `${productBase}unlock-all/`;
 export const shopCards: ShopCard[] = [
   {
-    id: 'lite',
-    eyebrow: 'Awareness',
-    title: 'Lite',
-    desc: 'Player ESP, map overlay and FOV—see the map without aim assist.',
-    href: eliteHref,
-    buyUrl: eliteBuy,
-    buyLabel: 'Get access',
+    id: "lite",
+    eyebrow: "Awareness",
+    title: "Lite",
+    desc: "Player ESP, map overlay and FOV, see the map without aim assist.",
+    href: liteHref,
+    buyUrl: checkoutPath("robRun"),
+    buyLabel: "Get access",
   },
   {
-    id: 'pro',
-    eyebrow: 'Aim assist',
-    title: 'Pro',
-    desc: 'Soft aim and profiles on top of every Lite ESP module.',
-    href: eliteHref,
-    buyUrl: eliteBuy,
-    buyLabel: 'Get access',
-    accent: 'popular',
+    id: "pro",
+    eyebrow: "Aim assist",
+    title: "Pro",
+    desc: "Soft aim and profiles on top of every Lite ESP module.",
+    href: proHref,
+    buyUrl: checkoutPath("robRun"),
+    buyLabel: "Get access",
+    accent: "popular",
   },
   {
-    id: 'hwid-spoofer',
-    eyebrow: 'System utility',
-    title: 'Spoofer',
-    desc: 'Rotate hardware IDs after an Rockstar Anti-Cheat flag.',
+    id: "skin-changer",
+    eyebrow: "Cosmetics",
+    title: "Skin Changer",
+    desc: "Preview skins, accessories and loadouts locally on your client.",
+    href: skinHref,
+    buyUrl: checkoutPath("skinChanger"),
+    buyLabel: "Get Skin Changer",
+    accent: "utility",
+  },
+  {
+    id: "hwid-spoofer",
+    eyebrow: "System utility",
+    title: "Spoofer",
+    desc: "Rotate hardware IDs after an Easy Anti-Cheat (EAC) flag.",
     href: `${productBase}hwid-spoofer/`,
-    buyUrl: checkoutPath('hwidSpoofer'),
-    buyLabel: 'Get Spoofer',
-    accent: 'utility',
+    buyUrl: checkoutPath("hwidSpoofer"),
+    buyLabel: "Get Spoofer",
+    accent: "utility",
   },
   {
-    id: 'ugc',
-    eyebrow: 'Account recovery',
-    title: 'UGC',
-    desc: 'Structured appeals for Steam holds and account bans.',
+    id: "ugc",
+    eyebrow: "Account recovery",
+    title: "UGC",
+    desc: "Structured appeals for Steam holds and account bans.",
     href: `${productBase}ugc/`,
-    buyUrl: checkoutPath('ugc'),
-    buyLabel: 'Get UGC',
-    accent: 'utility',
+    buyUrl: checkoutPath("ugc"),
+    buyLabel: "Get UGC",
+    accent: "utility",
   },
   {
-    id: 'cloud-dma',
-    eyebrow: 'Hardware bridge',
-    title: 'Cloud DMA',
-    desc: 'Cloud DMA add-on for players who want external hardware routing with Red Dead Redemption tools.',
-    href: checkoutPath('cloudDma'),
-    buyUrl: checkoutPath('cloudDma'),
-    buyLabel: 'Get Cloud DMA',
-    accent: 'utility',
+    id: "cloud-dma",
+    eyebrow: "Hardware bridge",
+    title: "Cloud DMA",
+    desc: "Cloud DMA add-on for players who want external hardware routing with ROB RUN tools.",
+    href: `${productBase}utilities/`,
+    buyUrl: checkoutPath("cloudDma"),
+    buyLabel: "Get Cloud DMA",
+    accent: "utility",
   },
 ];
-
-/** Legacy detail pages kept for redirects/deep links — noindex + out of sitemap. */
-export function isCatalogProductSlug(slug: string): slug is CatalogSlug {
+/** Legacy detail pages kept for redirects/deep links, noindex + out of sitemap. */ export function isCatalogProductSlug(
+  slug: string,
+): slug is CatalogSlug {
   return (CATALOG_SLUGS as readonly string[]).includes(slug);
 }
-
 export function getProductPage(slug: string) {
   return productPages.find((p) => p.slug === slug);
 }
-
 export function getCheatPage(slug: string) {
   return cheatPages.find((p) => p.slug === slug);
 }
-
-/** Indexable product detail slugs only — legacy Lite/Pro/Unlock All redirect away. */
-export function getAllProductSlugs() {
+/** Indexable product detail slugs only, legacy Lite/Pro/Unlock All redirect away. */ export function getAllProductSlugs() {
   return productPages
     .map((p) => p.slug)
     .filter((slug) => isCatalogProductSlug(slug));
 }
-
 export function getAllCheatSlugs() {
   return cheatPages.map((p) => p.slug);
 }
-
-const cheatsHubSlides = slide('gpScripts', 'gpAutoKill', 'gpFarmBot');
-
+const cheatsHubSlides = slide("gpMenuVisuals", "gpScripts", "gpAutoKill");
 export const heroSlides = slide(
-  'gpMapHack',
-  'gpScripts',
-  'gpZoomHack',
-  'gpSkinChanger',
-  'gpAutoKill',
-  'gpFarmBot',
-  'gpPlayerEsp',
-  'gpGroundEsp',
-  'gpMenuVisuals',
-  'gpMenuWorld',
-  'gpMenuAimbot',
-  'gpMenuMisc',
+  "gpMenuVisuals",
+  "gpMenuAimbot",
+  "gpScripts",
+  "gpAutoKill",
+  "gpPlayerEsp",
+  "gpFarmBot",
+  "gpSkinChanger",
 );
-
 export const productHub = {
   path: productBase,
   title: t.products.title,
   subtitle: t.products.subtitle,
   description:
-    'Red Dead Redemption hacks and cheats for Steam PC—Elite ESP, soft aim, HWID spoofer, UGC recovery and Cloud DMA. Lite & Pro share Elite checkout; check live status before ranked play.',
-  buyUrl: checkoutPath('redDead2'),
+    "ROB RUN hacks for Steam PC: Lite ESP, Pro soft aim, skin changer, HWID spoofer, UGC recovery and Cloud DMA. Compare tiers and check status before ranked play.",
+  buyUrl: checkoutPath("robRun"),
 };

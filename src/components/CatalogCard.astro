@@ -3,6 +3,7 @@ import '../styles/product-cheat-page.css';
 import Icon from './icons/Icon.astro';
 import { Button } from '@/components/starwind/button';
 import { externalLinkProps } from '../utils/externalLink';
+import { ROUTES, withTrailingSlash } from '../utils/path';
 
 interface Props {
   title: string;
@@ -29,6 +30,9 @@ const {
 } = Astro.props;
 
 const buyLink = externalLinkProps(buyUrl);
+const detailsPath = href.startsWith('/go/')
+  ? ROUTES.products
+  : withTrailingSlash(href.startsWith('http') ? href : href);
 ---
 
 <article
@@ -49,7 +53,7 @@ const buyLink = externalLinkProps(buyUrl);
       )
     }
     <h3 class="catalog-card__title">
-      <a href={href} class="catalog-card__title-link">{title}</a>
+      <a href={detailsPath} class="catalog-card__title-link">{title}</a>
     </h3>
     {desc && <p class="catalog-card__desc">{desc}</p>}
   </div>
@@ -67,7 +71,7 @@ const buyLink = externalLinkProps(buyUrl);
       <span>{buyLabel}</span>
       <Icon name="arrowRight" size={16} class="shrink-0" />
     </Button>
-    <a href={href} class="catalog-card__details">
+    <a href={detailsPath} class="catalog-card__details">
       {viewLabel}
       <Icon name="arrowRight" size={13} class="shrink-0 opacity-60" />
     </a>

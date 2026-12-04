@@ -62,31 +62,33 @@ if (!fs.existsSync(robotsPath)) {
 } else {
   const robots = read(robotsPath);
   if (!/sitemap:/i.test(robots)) fail('sitemap.xml and robots.txt', 'robots.txt has no Sitemap: line');
-  else if (!/Sitemap:\s*https:\/\/reddead2cheats\.net\/sitemap-index\.xml/i.test(robots)) {
-    fail('sitemap.xml and robots.txt', 'robots Sitemap must point to https://reddead2cheats.net/sitemap-index.xml');
-  } else ok('robots.txt live with Sitemap pointing at reddead2cheats.net');
+  else if (!/Sitemap:\s*https:\/\/getrobruncheats\.net\/sitemap-index\.xml/i.test(robots)) {
+    fail('sitemap.xml and robots.txt', 'robots Sitemap must point to https://getrobruncheats.net/sitemap-index.xml');
+  } else ok('robots.txt live with Sitemap pointing at getrobruncheats.net');
 }
 const sitemapIndexPath = path.join(dist, 'sitemap-index.xml');
 const sitemapPagesPath = path.join(dist, 'sitemap-pages.xml');
 const sitemapBlogPath = path.join(dist, 'sitemap-blog.xml');
 const sitemap0Path = path.join(dist, 'sitemap-0.xml');
 const requiredSitemapUrls = [
-  'https://reddead2cheats.net/',
-  'https://reddead2cheats.net/products/red-dead-2-cheats/',
-  'https://reddead2cheats.net/products/red-dead-2-cheats/elite/',
-  'https://reddead2cheats.net/blog/',
-  'https://reddead2cheats.net/faq/',
-  'https://reddead2cheats.net/support/',
-  'https://reddead2cheats.net/reviews/',
+  'https://getrobruncheats.net/',
+  'https://getrobruncheats.net/products/rob-run-cheats/',
+  'https://getrobruncheats.net/products/rob-run-cheats/lite/',
+  'https://getrobruncheats.net/products/rob-run-cheats/pro/',
+  'https://getrobruncheats.net/blog/',
+  'https://getrobruncheats.net/status/',
+  'https://getrobruncheats.net/faq/',
+  'https://getrobruncheats.net/support/',
+  'https://getrobruncheats.net/reviews/',
 ];
 if (!fs.existsSync(sitemapIndexPath)) {
   fail('sitemap.xml and robots.txt', 'sitemap-index.xml missing in dist');
 } else {
   const indexSm = read(sitemapIndexPath);
   const missingChildren = [];
-  if (!indexSm.includes('https://reddead2cheats.net/sitemap-pages.xml')) missingChildren.push('sitemap-pages.xml loc');
-  if (!indexSm.includes('https://reddead2cheats.net/sitemap-blog.xml')) missingChildren.push('sitemap-blog.xml loc');
-  if (!indexSm.includes('https://reddead2cheats.net/sitemap-forum.xml')) missingChildren.push('sitemap-forum.xml loc');
+  if (!indexSm.includes('https://getrobruncheats.net/sitemap-pages.xml')) missingChildren.push('sitemap-pages.xml loc');
+  if (!indexSm.includes('https://getrobruncheats.net/sitemap-blog.xml')) missingChildren.push('sitemap-blog.xml loc');
+  if (!indexSm.includes('https://getrobruncheats.net/sitemap-forum.xml')) missingChildren.push('sitemap-forum.xml loc');
   if (!fs.existsSync(sitemapPagesPath)) missingChildren.push('sitemap-pages.xml file');
   if (!fs.existsSync(sitemapBlogPath)) missingChildren.push('sitemap-blog.xml file');
   if (!fs.existsSync(path.join(dist, 'sitemap-forum.xml'))) missingChildren.push('sitemap-forum.xml file');
@@ -97,10 +99,10 @@ if (!fs.existsSync(sitemapIndexPath)) {
     const urlSource = fs.existsSync(sitemap0Path) ? read(sitemap0Path) : `${read(sitemapPagesPath)}\n${read(sitemapBlogPath)}`;
     const miss = requiredSitemapUrls.filter((u) => !urlSource.includes(u));
     const hasForum = /\/forum\//.test(urlSource);
-    const hasLegacyProducts = /\/products\/red-dead-2-cheats\/(?:lite|pro|unlock-all)\//.test(urlSource);
+    const hasEliteProduct = /\/products\/rob-run-cheats\/elite\//.test(urlSource);
     if (miss.length) fail('sitemap.xml and robots.txt', `sitemap missing: ${miss.join(', ')}`);
     else if (!hasForum) fail('sitemap.xml and robots.txt', 'sitemap missing /forum/ URLs');
-    else if (hasLegacyProducts) fail('sitemap.xml and robots.txt', 'sitemap lists noindex legacy product URLs');
+    else if (hasEliteProduct) fail('sitemap.xml and robots.txt', 'sitemap lists removed Elite product URL');
     else ok(`sitemap index + children OK (${requiredSitemapUrls.length} core URLs checked)`);
   }
 }
@@ -108,14 +110,14 @@ if (!fs.existsSync(sitemapIndexPath)) {
 // 3) Affiliate / store links
 const checkoutFile = path.join(src, 'config/checkout-redirects.mjs');
 const redirectsFile = path.join(root, 'public/_redirects');
-const expectedCheats = 'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Fred-dead-2&sf=zadeyo';
+const expectedCheats = 'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Frobrun&sf=zadeyo';
 const expectedHwid = 'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Fhwid-spoofer&sf=zadeyo';
 if (fs.existsSync(checkoutFile)) {
   const c = read(checkoutFile);
-  if (!c.includes(expectedCheats)) fail('Store/affiliate links', 'red-dead-2 checkout URL wrong');
+  if (!c.includes(expectedCheats)) fail('Store/affiliate links', 'rob-run checkout URL wrong');
   else if (!c.includes(expectedHwid)) fail('Store/affiliate links', 'hwid checkout URL wrong');
-  else if (!c.includes("'/go/red-dead-2'")) fail('Store/affiliate links', 'missing /go/red-dead-2 checkout');
-  else ok('Checkout redirect config targets red-dead-2 + hwid-spoofer');
+  else if (!c.includes("'/go/rob-run'")) fail('Store/affiliate links', 'missing /go/rob-run checkout');
+  else ok('Checkout redirect config targets rob-run + hwid-spoofer');
 } else {
   fail('Store/affiliate links', 'checkout-redirects.mjs missing');
 }
@@ -126,13 +128,13 @@ if (fs.existsSync(redirectsFile)) {
     fail('Store/affiliate links', '_redirects must not use absolute source URLs (CF Workers)');
   } else if (ruleLines.length > 100) {
     fail('Store/affiliate links', `_redirects has ${ruleLines.length} rules (CF max 100)`);
-  } else if (!r.includes('%2Fproducts%2Fred-dead-2')) fail('Store/affiliate links', '_redirects missing red-dead-2 product');
+  } else if (!r.includes('%2Fproducts%2Frobrun')) fail('Store/affiliate links', '_redirects missing robrun product');
   else if (!r.includes('%2Fproducts%2Fhwid-spoofer')) fail('Store/affiliate links', '_redirects missing hwid');
-  else if (!r.includes('/cheats/lite/ /products/red-dead-2-cheats/elite/ 301')) {
-    fail('Store/affiliate links', '_redirects lite must 301 to Elite');
-  } else if (!r.includes('/cheats/pro/ /products/red-dead-2-cheats/elite/ 301')) {
-    fail('Store/affiliate links', '_redirects pro must 301 to Elite');
-  } else if (!r.includes('/go/red-dead-2/ ') || !r.includes(' 302')) {
+  else if (!r.includes('/cheats/lite/ /products/rob-run-cheats/lite/ 301')) {
+    fail('Store/affiliate links', '_redirects lite must 301 to Lite product page');
+  } else if (!r.includes('/cheats/pro/ /products/rob-run-cheats/pro/ 301')) {
+    fail('Store/affiliate links', '_redirects pro must 301 to Pro product page');
+  } else if (!r.includes('/go/rob-run/ ') || !r.includes(' 302')) {
     fail('Store/affiliate links', '_redirects /go/ must be 302-only (no HTML bridge)');
   } else ok(`public/_redirects OK (${ruleLines.length} rules, relative sources)`);
 }
@@ -145,14 +147,16 @@ if (fs.existsSync(goBridge)) {
 
 // 4) Original copy / no leftover games in user-facing src
 const forbidden = [
-  /\bRob Run\b/i,
-  /\bROB RUN\b/,
-  /\brobrun\b/i,
-  /\bbuyrobruncheats\b/i,
+  /\bRed Dead\b/i,
+  /\bRDR2\b/,
+  /\brdr2\b/,
+  /\breddead2cheats\b/i,
+  /\bred-dead-2\b/i,
+  /\bRockstar\b/i,
   /\bFacepunch\b/,
   /\bDeadlock\b/,
   /\bdeadlockcheat\.net\b/i,
-  /\bred-dead-2cheat\.net\b/i,
+  /\breddead2cheats\.net\b/i,
   /\bFC\s*27\b/,
   /\bfc27-cheats\b/i,
   /\bWar Thunder\b/i,
@@ -160,11 +164,7 @@ const forbidden = [
   /\bdotacheats\.com\b/i,
   /\brust-cheats\.net\b/i,
   /\bUltimate Team\b/,
-  /\bGraves\b/,
-  /\bVindicta\b/,
-  /\bBell Tower\b/,
-  /\bHaunts\b/,
-  /\bMidboss\b/,
+  /\bMarvel Rivals\b/i,
   /Lorem ipsum/i,
   /\bTODO:\s*replace/i,
   /\bComing soon\b/i,
@@ -198,7 +198,7 @@ else ok('No placeholder / wrong-game leftovers in user-facing src');
 // 5) Desktop/mobile structural sanity — key pages exist
 const mustExist = [
   'index.html',
-  path.join('products', 'red-dead-2-cheats', 'index.html'),
+  path.join('products', 'rob-run-cheats', 'index.html'),
   path.join('blog', 'index.html'),
   path.join('faq', 'index.html'),
   path.join('support', 'index.html'),
@@ -266,7 +266,7 @@ const primary = htmlFiles.filter((f) => {
     rel === 'support/index.html' ||
     rel === 'reviews/index.html' ||
     rel === 'blog/index.html' ||
-    rel === 'products/red-dead-2-cheats/index.html' ||
+    rel === 'products/rob-run-cheats/index.html' ||
     rel === 'about/index.html' ||
     rel === 'privacy/index.html' ||
     rel === 'terms/index.html'
@@ -306,26 +306,26 @@ for (const file of astroFiles) {
 if (emptyAlt) fail('Images compressed + alt', `${emptyAlt} ResponsiveImage empty alt(s)`);
 else ok('No empty ResponsiveImage alt attributes detected');
 
-// 8) Critical red dead redemption cheats SEO guards
+// 8) Critical ROB RUN cheats SEO guards
 const homeHtml = path.join(dist, 'index.html');
 if (fs.existsSync(homeHtml)) {
   const home = read(homeHtml);
   const title = (home.match(/<title[^>]*>([^<]*)<\/title>/i) || [, ''])[1];
   const h1 = (home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [, ''])[1].replace(/<[^>]+>/g, '').trim();
-  const hasBrand = (s) => /Red Dead Redemption Cheats|Red Dead Redemption/i.test(s);
-  if (!hasBrand(title)) fail('Head query SEO', `homepage title missing Red Dead Redemption Cheats brand: ${title}`);
-  else if (!hasBrand(h1)) fail('Head query SEO', `homepage H1 missing Red Dead Redemption Cheats brand: ${h1}`);
-  else ok('Homepage title + H1 contain Red Dead Redemption Cheats');
+  const hasBrand = (s) => /ROB RUN Cheats|ROB RUN/i.test(s);
+  if (!hasBrand(title)) fail('Head query SEO', `homepage title missing ROB RUN Cheats brand: ${title}`);
+  else if (!hasBrand(h1)) fail('Head query SEO', `homepage H1 missing ROB RUN Cheats brand: ${h1}`);
+  else ok('Homepage title + H1 contain ROB RUN Cheats');
 }
-const hubHtml = path.join(dist, 'products', 'red-dead-2-cheats', 'index.html');
+const hubHtml = path.join(dist, 'products', 'rob-run-cheats', 'index.html');
 if (fs.existsSync(hubHtml)) {
   const hub = read(hubHtml);
   const title = (hub.match(/<title[^>]*>([^<]*)<\/title>/i) || [, ''])[1];
   const h1 = (hub.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [, ''])[1].replace(/<[^>]+>/g, '').trim();
-  const hasBrand = (s) => /Red Dead Redemption Cheats|Red Dead Redemption/i.test(s);
-  if (!hasBrand(title)) fail('Head query SEO', `products hub title missing Red Dead Redemption Cheats brand: ${title}`);
-  else if (!hasBrand(h1)) fail('Head query SEO', `products hub H1 missing Red Dead Redemption Cheats brand: ${h1}`);
-  else ok('Products hub title + H1 contain Red Dead Redemption Cheats');
+  const hasBrand = (s) => /ROB RUN Cheats|ROB RUN/i.test(s);
+  if (!hasBrand(title)) fail('Head query SEO', `products hub title missing ROB RUN Cheats brand: ${title}`);
+  else if (!hasBrand(h1)) fail('Head query SEO', `products hub H1 missing ROB RUN Cheats brand: ${h1}`);
+  else ok('Products hub title + H1 contain ROB RUN Cheats');
 }
 const sitemap0 = path.join(dist, 'sitemap-0.xml');
 if (fs.existsSync(sitemap0)) {

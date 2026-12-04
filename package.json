@@ -1,5 +1,5 @@
 {
-  "name": "red-dead-2-cheats",
+  "name": "rob-run-cheats",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -7,14 +7,15 @@
   },
   "scripts": {
     "dev": "astro dev --host",
-    "build": "node scripts/write-redirects.mjs && node scripts/optimize-images.mjs && astro build && node scripts/prune-dist-images.mjs && node scripts/finalize-sitemap.mjs && node scripts/indexnow.mjs",
+    "build": "node scripts/write-redirects.mjs && node scripts/prepare-indexnow-key.mjs && node scripts/optimize-images.mjs && astro build && node scripts/prune-go-bridge.mjs && node scripts/prune-dist-images.mjs && node scripts/finalize-sitemap.mjs && node scripts/indexnow.mjs",
     "preview": "astro preview --host 0.0.0.0",
     "start": "node scripts/serve.mjs",
     "deploy": "npm run build && wrangler deploy",
     "astro": "astro",
     "optimize:images": "node scripts/optimize-images.mjs",
     "qa": "node scripts/qa-checklist.mjs",
-    "qa:full": "npm run build && node scripts/qa-checklist.mjs"
+    "qa:full": "npm run build && node scripts/qa-checklist.mjs && node scripts/verify-site-seo.mjs && node scripts/audit-seo-duplicates.mjs",
+    "submission:check": "node scripts/submission-size.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

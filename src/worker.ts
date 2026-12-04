@@ -1,5 +1,5 @@
 /**
- * Cloudflare Worker: 301 www/http (+ alternate hosts) → https://reddead2cheats.net,
+ * Cloudflare Worker: 301 www/http (+ alternate hosts) → https://getrobruncheats.net,
  * 302 /go/* checkout hops, then static assets.
  * Requires assets.run_worker_first = true so this runs before index.html is served.
  */
@@ -9,8 +9,10 @@ export interface Env {
   ASSETS: Fetcher;
 }
 
-const CANONICAL_HOST = 'reddead2cheats.net';
+const CANONICAL_HOST = 'getrobruncheats.net';
 const LEGACY_HOSTS = new Set([
+  'reddead2cheats.net',
+  'www.reddead2cheats.net',
   'robrun-cheats.com',
   'www.robrun-cheats.com',
   'robrun-hacks.net',

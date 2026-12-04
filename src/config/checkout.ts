@@ -7,7 +7,7 @@ export type CheckoutProduct = keyof typeof CHECKOUT;
 
 /** URL slug for /go/[slug]/ checkout redirect pages. */
 export const CHECKOUT_SLUGS: Record<CheckoutProduct, string> = {
-  redDead2: 'red-dead-2',
+  robRun: 'rob-run',
   cloudDma: 'cloud-dma',
   skinChanger: 'skin-changer',
   hwidSpoofer: 'hwid-spoofer',
@@ -19,28 +19,28 @@ export const CHECKOUT_SLUG_TO_PRODUCT = Object.fromEntries(
 ) as Record<string, CheckoutProduct>;
 
 /** On-site /go/* path for visible “Get access” / buy CTAs (302 to affiliate via middleware). */
-export function checkoutPath(product: CheckoutProduct | string = 'redDead2'): string {
+export function checkoutPath(product: CheckoutProduct | string = 'robRun'): string {
   const slug =
     product in CHECKOUT_SLUGS
       ? CHECKOUT_SLUGS[product as CheckoutProduct]
       : Object.prototype.hasOwnProperty.call(CHECKOUT_SLUG_TO_PRODUCT, product)
         ? product
-        : CHECKOUT_SLUGS.redDead2;
+        : CHECKOUT_SLUGS.robRun;
   return `/go/${slug}/`;
 }
 
 /** Alias — same as checkoutPath (kept for call sites that want the redirect name). */
-export function checkoutRedirectPath(product: CheckoutProduct = 'redDead2'): string {
+export function checkoutRedirectPath(product: CheckoutProduct = 'robRun'): string {
   return checkoutPath(product);
 }
 
 /** External affiliate URL (302 target for /go/*). */
-export function checkoutExternalUrl(product: CheckoutProduct = 'redDead2'): string {
+export function checkoutExternalUrl(product: CheckoutProduct = 'robRun'): string {
   return CHECKOUT[product];
 }
 
-/** Default product checkout hop (on-site /go/red-dead-2/). */
-export const PRIMARY_CHECKOUT_PATH = checkoutPath('redDead2');
+/** Default product checkout hop (on-site /go/rob-run/). */
+export const PRIMARY_CHECKOUT_PATH = checkoutPath('robRun');
 
 /** Map internal product slugs to on-site checkout hops. */
 export function checkoutForSlug(slug: string): string {
@@ -56,7 +56,7 @@ export function checkoutForSlug(slug: string): string {
     case 'pro':
     case 'elite':
     default:
-      return checkoutPath('redDead2');
+      return checkoutPath('robRun');
   }
 }
 
@@ -68,7 +68,7 @@ export function resolveCheckoutHref(href: string): string {
     const slug = goMatch[1];
     const product = CHECKOUT_SLUG_TO_PRODUCT[slug];
     if (product) return checkoutPath(product);
-    if (slug === 'red-dead-2') return checkoutPath('redDead2');
+    if (slug === 'rob-run') return checkoutPath('robRun');
   }
 
   if (!href.startsWith('http')) {
@@ -94,12 +94,12 @@ export function resolveCheckoutHref(href: string): string {
     return checkoutPath('cloudDma');
   }
   if (
-    href.includes('red-dead-redemption-cheats') ||
-    href.includes('%2Fproducts%2Fred-dead-2') ||
-    href.includes('/products/red-dead-2') ||
-    href.includes('%2Fproducts%2Fred-dead-redemption')
+    href.includes('rob-run-cheats') ||
+    href.includes('%2Fproducts%2Frobrun') ||
+    href.includes('/products/robrun') ||
+    href.includes('%2Fproducts%2Frob-run')
   ) {
-    return checkoutPath('redDead2');
+    return checkoutPath('robRun');
   }
 
   return href;

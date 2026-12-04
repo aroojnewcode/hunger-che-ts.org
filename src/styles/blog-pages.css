@@ -185,6 +185,19 @@
   color: var(--muted-foreground);
 }
 
+.blog-article__context,
+.blog-article__outro {
+  margin: 1rem 0 0;
+  padding: 0.85rem 1rem;
+  border-inline-start: 3px solid color-mix(in oklch, var(--primary) 55%, transparent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: color-mix(in oklch, var(--muted) 35%, transparent);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: color-mix(in oklch, var(--foreground) 88%, var(--muted-foreground));
+  font-style: italic;
+}
+
 .blog-article__byline {
   display: flex;
   align-items: center;

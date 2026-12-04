@@ -8,10 +8,14 @@ import { Badge } from '@/components/starwind/badge';
 
 interface Props {
   post: BlogPost;
+  displayDate?: string;
+  displayReadTime?: string;
   class?: string;
 }
 
-const { post, class: className } = Astro.props;
+const { post, displayDate, displayReadTime, class: className } = Astro.props;
+const date = displayDate ?? post.date;
+const readTime = displayReadTime ?? post.readTime;
 const tagIcon: IconName = blogTagIcons[post.tag] ?? 'tag';
 ---
 
@@ -25,13 +29,13 @@ const tagIcon: IconName = blogTagIcons[post.tag] ?? 'tag';
       <Icon name={tagIcon} size={12} class="shrink-0" />
       <span class="truncate">{post.tag}</span>
     </Badge>
-    <Badge variant="outline" size="sm" class="blog-article__toolbar-badge max-w-[7rem] gap-1 rounded-full" title={post.readTime}>
+    <Badge variant="outline" size="sm" class="blog-article__toolbar-badge max-w-[7rem] gap-1 rounded-full" title={readTime}>
       <Icon name="clock" size={12} class="shrink-0" />
-      <span class="truncate">{post.readTime}</span>
+      <span class="truncate">{readTime}</span>
     </Badge>
-    <Badge variant="outline" size="sm" class="blog-article__toolbar-badge max-w-[8.5rem] gap-1 rounded-full" title={post.date}>
+    <Badge variant="outline" size="sm" class="blog-article__toolbar-badge max-w-[8.5rem] gap-1 rounded-full" title={date}>
       <Icon name="calendar" size={12} class="shrink-0" />
-      <span class="truncate">{post.date}</span>
+      <span class="truncate">{date}</span>
     </Badge>
   </div>
 </div>

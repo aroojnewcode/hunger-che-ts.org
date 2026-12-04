@@ -5,7 +5,13 @@ import Icon from './icons/Icon.astro';
 import { CARD_IMAGE_SIZES, CARD_IMAGE_WIDTHS } from '../utils/responsiveImage';
 import { blogPostPath } from '../utils/path';
 import type { BlogPost } from '../i18n/types';
-import { getBlogPostTimestamp, getBlogReadMinutes } from '../data/blog';
+import {
+  getBlogPostTimestamp,
+  getBlogReadMinutes,
+  getEffectivePublishDate,
+  getEffectiveReadTime,
+} from '../data/blog';
+import type { BlogPostFull } from '../data/blog/types';
 import { blogTagIcons } from '../data/sectionIcons';
 import type { IconName } from './icons/types';
 import { Badge } from '@/components/starwind/badge';
@@ -27,8 +33,11 @@ const { post, index = 0, eager = false, showDate = false, layout = 'default', cl
   Astro.props;
 const isFeatured = layout === 'featured';
 const href = blogPostPath(post.slug);
-const timestamp = getBlogPostTimestamp(post.date);
-const readMinutes = getBlogReadMinutes(post.readTime);
+const fullPost = post as BlogPostFull;
+const displayDate = getEffectivePublishDate(fullPost);
+const displayReadTime = getEffectiveReadTime(fullPost);
+const timestamp = getBlogPostTimestamp(displayDate);
+const readMinutes = getBlogReadMinutes(displayReadTime);
 const tagIcon: IconName = blogTagIcons[post.tag] ?? 'tag';
 ---
 
@@ -60,7 +69,7 @@ const tagIcon: IconName = blogTagIcons[post.tag] ?? 'tag';
     >
       <ResponsiveImage
         src={post.image}
-        alt={post.imageAlt ?? `${post.title} — Red Dead Redemption Cheats ESP and soft aim gameplay screenshot`}
+        alt={post.imageAlt ?? `${post.title} — ROB RUN Cheats ESP and soft aim gameplay screenshot`}
         width={isFeatured ? 960 : 640}
         height={isFeatured ? 540 : 360}
         widths={isFeatured ? undefined : CARD_IMAGE_WIDTHS}
@@ -92,12 +101,12 @@ const tagIcon: IconName = blogTagIcons[post.tag] ?? 'tag';
         showDate ? (
           <Badge tone="neutral" appearance="frosted" size="sm" class="gap-1.5 shadow-sm">
             <Icon name="calendar" size={14} />
-            {post.date}
+            {displayDate}
           </Badge>
         ) : (
           <Badge tone="neutral" appearance="frosted" size="sm" class="gap-1.5 shadow-sm">
             <Icon name="clock" size={14} />
-            {post.readTime}
+            {displayReadTime}
           </Badge>
         )
       }
@@ -137,13 +146,13 @@ const tagIcon: IconName = blogTagIcons[post.tag] ?? 'tag';
           !showDate ? (
             <>
               <Icon name="calendar" size={14} class="blog-card__footer-icon" aria-hidden="true" />
-              <span>{post.date}</span>
+              <span>{displayDate}</span>
               <span class="blog-card__footer-dot" aria-hidden="true">·</span>
             </>
           ) : null
         }
         <Icon name="clock" size={14} class="blog-card__footer-icon" aria-hidden="true" />
-        <span>{post.readTime}</span>
+        <span>{displayReadTime}</span>
       </p>
       <Button
         as="a"

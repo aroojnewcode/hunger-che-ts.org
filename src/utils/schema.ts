@@ -24,11 +24,11 @@ export function websiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Red Dead Redemption Cheats',
+    name: 'ROB RUN Cheats',
     url: `${SITE_ORIGIN}/`,
     inLanguage: 'en-US',
     description:
-      'Shop Red Dead Redemption hacks for Windows—player ESP, radar overlay, soft aim, aim assist and stream-proof overlays. Always check the live status banner after Red Dead Redemption patches at reddead2cheats.net.',
+      'Shop ROB RUN hacks for Windows—player ESP, radar overlay, soft aim, aim assist and stream-proof overlays. Always check the live status banner after ROB RUN patches at getrobruncheats.net.',
   };
 }
 
@@ -38,7 +38,7 @@ export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Red Dead Redemption Cheats',
+    name: 'ROB RUN Cheats',
     url: `${SITE_ORIGIN}/`,
     logo: `${SITE_ORIGIN}/logo.svg`,
     email: SUPPORT_EMAIL,
@@ -66,7 +66,7 @@ export function collectionPageSchema(input: { name: string; description: string;
     inLanguage: 'en-US',
     isPartOf: {
       '@type': 'WebSite',
-      name: 'Red Dead Redemption Cheats',
+      name: 'ROB RUN Cheats',
       url: `${SITE_ORIGIN}/`,
     },
   };
@@ -82,7 +82,7 @@ export function webPageSchema(input: { name: string; description: string; url: s
     inLanguage: 'en-US',
     isPartOf: {
       '@type': 'WebSite',
-      name: 'Red Dead Redemption Cheats',
+      name: 'ROB RUN Cheats',
       url: `${SITE_ORIGIN}/`,
     },
   };
@@ -149,11 +149,11 @@ export function discussionForumPostingSchema(input: {
     url: canonicalUrl(input.url),
     author: {
       '@type': 'Organization',
-      name: 'Red Dead Redemption Cheats',
+      name: 'ROB RUN Cheats',
     },
     isPartOf: {
       '@type': 'CollectionPage',
-      name: 'Red Dead Redemption Cheats Community Forum',
+      name: 'ROB RUN Cheats Community Forum',
       url: canonicalUrl('/forum/'),
     },
   };
@@ -161,12 +161,12 @@ export function discussionForumPostingSchema(input: {
 
 /** Offer landing URL — prefer on-domain product paths for Product rich results. */
 function offerUrl(path: string): string {
-  if (path.startsWith('https://reddead2cheats.net/') || path.startsWith('/')) {
+  if (path.startsWith('https://getrobruncheats.net/') || path.startsWith('/')) {
     return path.startsWith('http') ? path : canonicalUrl(path);
   }
   // Never emit off-domain checkout hosts inside Product.offers.url
   if (path.startsWith('http://') || path.startsWith('https://')) {
-    return canonicalUrl('/products/red-dead-2-cheats/');
+    return canonicalUrl('/products/rob-run-cheats/');
   }
   return canonicalUrl(path);
 }
@@ -205,7 +205,7 @@ export function productSchema(input: {
     sku: input.sku ?? input.url.replace(/\//g, '-'),
     brand: {
       '@type': 'Brand',
-      name: 'Red Dead Redemption Cheats',
+      name: 'ROB RUN Cheats',
     },
     ...(input.image ? { image: absoluteAssetUrl(input.image) } : {}),
     // Only emit Offer when we have a real price — priceless Offers fail Product rich-result eligibility.
@@ -219,7 +219,7 @@ export function productSchema(input: {
             availability: 'https://schema.org/InStock',
             seller: {
               '@type': 'Organization',
-              name: 'Red Dead Redemption Cheats',
+              name: 'ROB RUN Cheats',
             },
           },
         }
@@ -264,7 +264,7 @@ export function articleSchema(input: {
   dateModified?: string;
   authorName?: string;
 }) {
-  const authorName = input.authorName?.trim() || 'Red Dead Redemption Cheats Editorial';
+  const authorName = input.authorName?.trim() || 'ROB RUN Cheats Editorial';
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -281,13 +281,13 @@ export function articleSchema(input: {
       url: canonicalUrl('/about/'),
       worksFor: {
         '@type': 'Organization',
-        name: 'Red Dead Redemption Cheats',
+        name: 'ROB RUN Cheats',
         url: `${SITE_ORIGIN}/`,
       },
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Red Dead Redemption Cheats',
+      name: 'ROB RUN Cheats',
       url: `${SITE_ORIGIN}/`,
       logo: {
         '@type': 'ImageObject',
@@ -330,7 +330,7 @@ export function productReviewsSchema(input: {
     url: canonicalUrl(input.url),
     brand: {
       '@type': 'Brand',
-      name: 'Red Dead Redemption Cheats',
+      name: 'ROB RUN Cheats',
     },
     ...(input.image ? { image: absoluteAssetUrl(input.image) } : {}),
     aggregateRating: {

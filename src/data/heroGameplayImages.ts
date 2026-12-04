@@ -1,6 +1,6 @@
 import { heroMediaLibrary } from './mediaLibrary';
 
-/** Homepage hero — purple mod-menu screenshots only. */
+/** Homepage hero — Supabase ROB RUN gameplay + skin changer captures. */
 export const heroGameplayImages = heroMediaLibrary.map((img) => ({
   src: img.src,
   alt: img.alt,

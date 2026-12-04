@@ -2,7 +2,7 @@
 export function catalogCardTitle(slug: string, fallback: string): string {
   switch (slug) {
     case 'elite':
-      return 'Red Dead Redemption Cheats';
+      return 'ROB RUN Cheats';
     case 'hwid-spoofer':
       return 'HWID Spoofer';
     case 'ugc':
@@ -42,7 +42,7 @@ export function catalogCardDesc(slug: string, fallback: string): string {
     case 'elite':
       return 'ESP, soft aim, map overlay and PvP helpers in one suite.';
     case 'hwid-spoofer':
-      return 'Rotate hardware IDs after a Rockstar Anti-Cheat flag.';
+      return 'Rotate hardware IDs after a Easy Anti-Cheat (EAC) flag.';
     case 'ugc':
       return 'Structured appeals for Steam holds and account bans.';
     case 'lite':

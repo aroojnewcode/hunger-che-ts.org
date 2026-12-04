@@ -1,5 +1,5 @@
 export declare const CHECKOUT_URLS: {
-  readonly red-dead-2: string;
+  readonly rob-run: string;
   readonly skinChanger: string;
   readonly hwidSpoofer: string;
   readonly ugc: string;

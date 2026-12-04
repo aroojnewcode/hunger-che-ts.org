@@ -21,24 +21,18 @@ const seoH1 = getPageH1(pagePath);
 const displayName =
   seoH1 ??
   (product.kind === 'tier'
-    ? product.name === 'Elite'
-      ? 'Buy Red Dead Redemption Elite Hacks — Full ESP & Aimbot Suite'
-      : `Red Dead Redemption ${product.name} Hacks`
+    ? `ROB RUN ${product.name} Hacks`
     : catalogCardTitle(product.slug, product.name));
 
 const badgePrimary =
-  product.slug === 'elite'
-    ? 'Red Dead Redemption Cheats'
-    : product.slug === 'hwid-spoofer'
+  product.slug === 'hwid-spoofer'
       ? 'HWID Spoofer'
       : product.slug === 'ugc'
         ? 'UGC recovery'
-        : product.badge || 'Red Dead Redemption';
+        : product.badge || 'ROB RUN';
 
 const badgeSecondary =
-  product.slug === 'elite'
-    ? 'Hacks'
-    : product.category || product.tier || (product.kind === 'tier' ? 'Hacks' : 'Utility');
+  product.category || product.tier || (product.kind === 'tier' ? 'Hacks' : 'Utility');
 
 const lead = product.desc;
 ---
