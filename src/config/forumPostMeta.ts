@@ -1,109 +1,114 @@
-/** * Meta titles & descriptions (≤150 chars) for forum threads (index uses PAGE_SEO). */ export interface ForumPostMeta {
+/**
+ * Meta titles & descriptions (≤150 chars) for forum threads (index uses PAGE_SEO).
+ */
+export interface ForumPostMeta {
   title: string;
   description: string;
 }
+
 export const FORUM_POST_META: Record<string, ForumPostMeta> = {
-  "admin-official": {
-    title: "Forum: Admin Commands on Official ROB RUN Servers?",
+  'admin-official': {
+    title: 'Forum: Admin Commands on Official HUNGER Servers?',
     description:
-      "Discussion: whether admin-style commands work on live Kefir servers vs private practice, redirects to legit cheat setup guides.",
+      'Thread on whether admin-style commands work on live GOOD FUN servers vs private practice—and where to start with legit ESP setup.',
   },
-  "practice-console": {
-    title: "Forum: ROB RUN Practice Console & Offline Tests",
+  'practice-console': {
+    title: 'Forum: HUNGER Offline Practice vs Live Cheats',
     description:
-      "Using practice tools safely, how forum readers separate offline drills from paid ESP loaders for real heist sessions.",
+      'Using practice tools safely—how readers split offline drills from paid ESP loaders before real extraction sessions on Steam.',
   },
-  "aim-drill-safe": {
-    title: "Forum: Soft Aim Drills Without Getting Reported",
+  'aim-drill-safe': {
+    title: 'Forum: Subtle HUNGER Aimbot Drills in PvP',
     description:
-      "Community tips on smoothing, FOV and shot timing so ROB RUN aim assist stays subtle in cop vs robber firefights.",
+      'Community tips on smoothing, FOV & shot pacing so Pro aim assist stays low-profile during HUNGER firefights and reports.',
   },
-  "after-patch": {
-    title: "Forum: What to Check After a ROB RUN Patch",
+  'after-patch': {
+    title: 'Forum: Post-Patch Checklist for Hunger Cheats',
     description:
-      "Post-update checklist, status banner, loader version, EAC errors & when to wait before launching cheats again.",
+      'After HUNGER updates: status banner, loader version, EAC errors & when to wait—do not inject blind on fresh Easy Anti-Cheat builds.',
   },
-  "lite-or-pro": {
-    title: "Forum: Lite or Pro for First-Time ROB RUN Buyers?",
+  'lite-or-pro': {
+    title: 'Forum: Lite or Pro for First-Time HUNGER Buyers?',
     description:
-      "Buyers debate ESP-only Lite vs Pro soft aim, thread summary links to tier comparison and Pro upgrade path.",
+      'ESP-only Lite vs Pro aimbot debate—thread summary links to tier comparison, pricing sense & the Pro upgrade path.',
   },
-  "aim-drill-host": {
-    title: "Forum: Hosting Aim Drills on Private Sessions",
+  'aim-drill-host': {
+    title: 'Forum: Private Aim Drills Before Live Aimbot',
     description:
-      "Setting up low-pressure aim practice before enabling full ROB RUN aimbot presets on live Looty Bay servers.",
+      'Host low-pressure aim practice before enabling full HUNGER aimbot presets on public loot runs and ranked-style queues.',
   },
-  "esp-include": {
-    title: "Forum: What Is Included in ROB RUN Player ESP?",
+  'esp-include': {
+    title: 'Forum: What HUNGER Lite Player ESP Includes',
     description:
-      "Boxes, roles, distance & health readouts, what Lite ESP shows in heists and what needs Pro modules.",
+      'Boxes, roles, distance & health readouts—what Lite ESP shows in extractions and which combat modules stay on Pro only.',
   },
-  "esp-setup": {
-    title: "Forum: First ROB RUN ESP Overlay Setup",
+  'esp-setup': {
+    title: 'Forum: First HUNGER ESP Overlay Setup Steps',
     description:
-      "New buyer walkthrough: loader order, opacity, distance caps & party filters before your first masked robber run.",
+      'New-buyer walkthrough: loader order, opacity, distance caps & party filters before your first hostile player extraction.',
   },
-  "fov-settings": {
-    title: "Forum: Comfortable Aim FOV for ROB RUN",
+  'fov-settings': {
+    title: 'Forum: Comfortable Aim FOV for HUNGER Aimbot',
     description:
-      "Thread on soft aim cone sizes that do not snap unnaturally, pairing targeting FOV with camera sensitivity.",
+      'Aimbot cone sizes that avoid unnatural snaps—pair targeting FOV with in-game sensitivity for smoother HUNGER tracking.',
   },
-  "aim-smooth": {
-    title: "Forum: Soft Aim Smoothing Explained",
+  'aim-smooth': {
+    title: 'Forum: HUNGER Aimbot Smoothing Explained',
     description:
-      "What smoothing sliders do in ROB RUN aim assist, delay, humanization & reducing obvious lock-on in PvP.",
+      'What smoothing sliders do—delay, humanization & cutting obvious lock-on during HUNGER PvP with Pro combat modules.',
   },
-  "shot-timing-drill": {
-    title: "Forum: Shot Timing Without Ruining Ranked Play",
+  'shot-timing-drill': {
+    title: 'Forum: Shot Timing Drills in Party Queue',
     description:
-      "Practice profiles for timing helpers, staying fair in party queue while testing Pro assist features.",
+      'Practice timing helpers without ruining squad play—profiles for party queue while you test Pro assist features responsibly.',
   },
-  "elite-tools": {
-    title: "Forum: Lite vs Pro — when to upgrade",
+  'elite-tools': {
+    title: 'Forum: Lite vs Pro—When to Upgrade Tiers',
     description:
-      "Loot ESP, camera ESP, radar & skin unlock, community weighs full mod menu vs Pro soft aim for daily play.",
+      'Loot ESP, camera overlays, radar & skin tools—community weighs awareness Lite vs full Pro aimbot for daily HUNGER play.',
   },
-  "lite-pro": {
-    title: "Forum: Lite vs Pro in plain terms",
+  'lite-pro': {
+    title: 'Forum: Lite vs Pro Explained in Plain Terms',
     description:
-      "Short tier explainer thread, ESP-only vs aim assist, pricing sense & who should buy HWID utilities instead.",
+      'Short tier thread: ESP-only vs aimbot help, monthly vs lifetime sense & when HWID utilities beat upgrading combat tier.',
   },
-  "skin-info": {
-    title: "Forum: ROB RUN Skin Changer, What You Get",
+  'skin-info': {
+    title: 'Forum: HUNGER Skin Changer—What You Actually Get',
     description:
-      "Client preview vs in-match cosmetics, how skin unlock/checkout ties to Pro and the unlock-all product cart.",
+      'Client preview vs in-match cosmetics—how skin unlock checkout ties to Pro bundles and the standalone unlock-all product.',
   },
-  "eac-init": {
-    title: "Forum: EAC Failed to Initialize, Ban or Install?",
+  'eac-init': {
+    title: 'Forum: EAC Failed to Initialize—Ban or Install?',
     description:
-      "Easy Anti-Cheat startup errors, antivirus blocks & verify-files steps before assuming a ROB RUN hardware ban.",
+      'Easy Anti-Cheat startup errors, antivirus blocks & verify-files—rule out install issues before assuming a HUNGER hardware ban.',
   },
-  "ext-loader": {
-    title: "Forum: What Is an External ROB RUN Loader?",
+  'ext-loader': {
+    title: 'Forum: What Is an External HUNGER Loader?',
     description:
-      "External process architecture, overlay safety & why loaders update after Kefir patches, buyer education thread.",
+      'External process architecture, overlay safety & why loaders rev after GOOD FUN patches—education thread for new buyers.',
   },
-  "stream-check": {
-    title: "Forum: Hide ROB RUN ESP from OBS Recordings",
+  'stream-check': {
+    title: 'Forum: Hide HUNGER ESP from OBS Recordings',
     description:
-      "Stream-proof mode tests, OBS, Discord screenshare & capture card checks for ESP overlays during heists.",
+      'Stream-proof mode tests for OBS, Discord screenshare & capture cards—confirm ESP stays off recordings during extractions.',
   },
-  "hwid-check": {
-    title: "Forum: HWID Ban, New Account or Spoofer?",
+  'hwid-check': {
+    title: 'Forum: HWID Ban—New Account or Spoofer First?',
     description:
-      "Hardware flag symptoms, spoofer cleanup order & when ROB RUN buyers should open HWID support tickets.",
+      'Hardware flag symptoms, spoofer cleanup order & when HUNGER buyers should open HWID support tickets before rebuying keys.',
   },
-  "pre-install": {
-    title: "Forum: Read Before Installing ROB RUN Cheats",
+  'pre-install': {
+    title: 'Forum: Read Before Installing Hunger Cheats',
     description:
-      "Pre-install checklist: status, tier choice, EAC acceptance, Discord support & avoiding third-party loader links.",
+      'Pre-install checklist: live status, tier choice, EAC acceptance, Discord support & avoiding third-party loader download links.',
   },
-  "choose-tier": {
-    title: "Forum: Which ROB RUN Cheat Tier Should I Buy?",
+  'choose-tier': {
+    title: 'Forum: Which HUNGER Cheat Tier Should I Buy?',
     description:
-      "Community tier advice for ESP-only or soft aim Pro, links to products hub and live status before checkout.",
+      'Community tier advice for ESP-only Lite or combat Pro—links to the products hub and live status before partner checkout.',
   },
 };
+
 export function getForumPostMeta(slug: string): ForumPostMeta | undefined {
   return FORUM_POST_META[slug];
 }

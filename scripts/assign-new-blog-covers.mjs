@@ -4,13 +4,13 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const covers = [
-  '/images/blog/robrun-cheats-showcase.webp',
-  '/images/blog/robrun-police-garage.webp',
-  '/images/blog/robrun-gameplay-hook.webp',
-  '/images/blog/robrun-gameplay-heist.webp',
-  '/images/blog/robrun-gameplay-pvp.webp',
-  '/images/blog/robrun-gameplay-rob2.webp',
-  '/images/blog/robrun-skin-changer.webp',
+  '/images/blog/hunger-cheats-showcase.webp',
+  '/images/blog/hunger-police-garage.webp',
+  '/images/blog/hunger-gameplay-hook.webp',
+  '/images/blog/hunger-gameplay-extraction.webp',
+  '/images/blog/hunger-gameplay-pvp.webp',
+  '/images/blog/hunger-gameplay-rob2.webp',
+  '/images/blog/hunger-skin-changer.webp',
 ];
 const files = [
   'src/i18n/en.ts',
@@ -24,7 +24,7 @@ for (const rel of files) {
   const file = path.join(root, rel);
   let text = fs.readFileSync(file, 'utf8');
   const before = text;
-  text = text.replace(/\/images\/blog\/robrun-[a-z0-9-]+\.webp/g, () => {
+  text = text.replace(/\/images\/blog\/hunger-[a-z0-9-]+\.webp/g, () => {
     const pick = covers[n % covers.length];
     n++;
     return pick;

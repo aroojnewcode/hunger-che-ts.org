@@ -1,8 +1,9 @@
 export declare const CHECKOUT_URLS: {
-  readonly rob-run: string;
-  readonly skinChanger: string;
+  readonly hungerCheats: string;
   readonly hwidSpoofer: string;
+  readonly skinChanger: string;
   readonly ugc: string;
+  readonly cloudDma: string;
 };
 
 export declare const CHECKOUT_PATH_REDIRECTS: ReadonlyMap<string, string>;

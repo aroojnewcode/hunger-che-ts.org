@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = path.join(root, 'assets/brand-logo.png');
 
-/** Strip near-black pixels so the mark works on any page background. */
+/** Strip near-black background; soften dark fringe pixels for clean edges. */
 async function logoWithTransparentBg(inputPath) {
   const { data, info } = await sharp(inputPath)
     .ensureAlpha()
@@ -14,13 +14,19 @@ async function logoWithTransparentBg(inputPath) {
     .toBuffer({ resolveWithObject: true });
 
   const { width, height, channels } = info;
-  const threshold = 28;
+  const hardCut = 32;
+  const fringeTo = 72;
   for (let i = 0; i < data.length; i += channels) {
     const r = data[i];
     const g = data[i + 1];
     const b = data[i + 2];
-    if (r <= threshold && g <= threshold && b <= threshold) {
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    if (max <= hardCut) {
       data[i + 3] = 0;
+    } else if (max <= fringeTo && max - min < 22) {
+      const t = (max - hardCut) / (fringeTo - hardCut);
+      data[i + 3] = Math.round(data[i + 3] * t);
     }
   }
 
@@ -102,7 +108,7 @@ writeFileSync(path.join(root, 'public/favicon.ico'), pngToIco([p16, p32, p48]));
 
 const mark128 = await (await resizeLogo(base, 128)).png().toBuffer();
 const png64 = mark128.toString('base64');
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="ROB RUN Cheats">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Hunger Cheats">
   <image href="data:image/png;base64,${png64}" width="128" height="128"/>
 </svg>
 `;

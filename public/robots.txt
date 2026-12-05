@@ -31,7 +31,7 @@ Disallow: /
 User-agent: CCBot
 Disallow: /
 
-Sitemap: https://getrobruncheats.net/sitemap-index.xml
+Sitemap: https://hunger-cheats.org/sitemap-index.xml
 
-# LLM site map: https://getrobruncheats.net/llms.txt
-# RSS: https://getrobruncheats.net/rss.xml
+# LLM site map: https://hunger-cheats.org/llms.txt
+# RSS: https://hunger-cheats.org/rss.xml

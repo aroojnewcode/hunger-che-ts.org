@@ -1,6 +1,6 @@
 import { heroMediaLibrary } from './mediaLibrary';
 
-/** Homepage hero — Supabase ROB RUN gameplay + skin changer captures. */
+/** Homepage hero — Supabase HUNGER gameplay captures. */
 export const heroGameplayImages = heroMediaLibrary.map((img) => ({
   src: img.src,
   alt: img.alt,

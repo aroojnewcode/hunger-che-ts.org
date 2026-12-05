@@ -1,11 +1,11 @@
-# Search Console workflow (getrobruncheats.net)
+# Search Console workflow (hunger-cheats.org)
 
 Use this checklist after each content or SEO deploy.
 
 ## Property & sitemap
 
-1. Open [Google Search Console](https://search.google.com/search-console) and add the **domain** property for `getrobruncheats.net` if it is not already there.
-2. Under **Sitemaps**, submit: `https://getrobruncheats.net/sitemap-index.xml`
+1. Open [Google Search Console](https://search.google.com/search-console) and add the **domain** property for `hunger-cheats.org` if it is not already there.
+2. Under **Sitemaps**, submit: `https://hunger-cheats.org/sitemap-index.xml`
 3. Confirm the sitemap reports success (no “couldn’t fetch” errors).
 
 ## After deploy
@@ -19,8 +19,8 @@ Use this checklist after each content or SEO deploy.
 | Intent | Primary URL |
 |--------|-------------|
 | fc 27 cheats, fc 27 hacks | `/` |
-| elite suite | `/products/rob-run-cheats/elite/` |
-| hwid, skin unlock | `/products/rob-run-cheats/utilities/` |
+| elite suite | `/products/hunger-cheats/elite/` |
+| hwid, skin unlock | `/products/hunger-cheats/utilities/` |
 | setup / patch day | `/blog/` |
 | FAQ | `/faq/` |
 

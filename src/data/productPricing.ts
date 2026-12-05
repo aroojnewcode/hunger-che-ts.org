@@ -11,17 +11,17 @@ export interface ProductPlan {
 const accessPlan: ProductPlan = {
   id: 'access',
   label: 'Get access',
-  priceNote: 'Secure checkout · instant key delivery',
+  priceNote: 'Monthly or lifetime keys on partner checkout',
 };
 
 /**
  * Optional starting USD prices for Product JSON-LD Offers.
- * Set only when the value matches live checkout; leave undefined to skip Offer
- * (FAQ rich results still apply — invalid priceless Offers do not).
+ * Must match Zadeyo HUNGER listing (30-day key); omit when unknown.
  */
-/** Starting USD from live checkout (verified 2026-11-11). Omit slug when price unknown. */
 const fromPriceUsdBySlug: Record<string, number | undefined> = {
-  elite: 35,
+  lite: 35,
+  pro: 35,
+  'unlock-all': undefined,
   'hwid-spoofer': 35,
   ugc: 50,
 };

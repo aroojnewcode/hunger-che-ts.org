@@ -1,61 +1,61 @@
-/** Approved ROB RUN screenshots — one WebP set under /images/blog/ (no duplicate /images/hero/). */
+/** Approved HUNGER screenshots — Supabase import (hunger media library). */
 export const mediaLibrary = [
   {
-    id: "robrun-cheats-showcase",
-    hero: true,
-    src: "/images/blog/robrun-cheats-showcase.webp",
-    alt: "Best ROB RUN cheats showcase — ESP and soft aim on Steam PC in 2026",
-    caption: "2026 showcase",
-    captionDesc: "Live ESP, aim assist and loader UI",
+    "id": "hunger-cheats-showcase",
+    "hero": true,
+    "src": "/images/blog/hunger-cheats-showcase.webp",
+    "alt": "Hunger Cheats full menu — ESP, loot search, and aimbot settings on HUNGER Steam PC",
+    "caption": "Full toolkit",
+    "captionDesc": "ESP, aimbot and search in one menu"
   },
   {
-    id: "robrun-police-garage",
-    hero: true,
-    src: "/images/blog/robrun-police-garage.webp",
-    alt: "ROB RUN underground police garage shootout with cheat overlays",
-    caption: "Cop garage fight",
-    captionDesc: "Heist pressure in a tight garage",
+    "id": "hunger-police-garage",
+    "hero": true,
+    "src": "/images/blog/hunger-police-garage.webp",
+    "alt": "HUNGER gameplay with player ESP overlays during an indoor encounter",
+    "caption": "Indoor PvP",
+    "captionDesc": "Player ESP in a close fight"
   },
   {
-    id: "robrun-gameplay-hook",
-    hero: true,
-    src: "/images/blog/robrun-gameplay-hook.webp",
-    alt: "ROB RUN cheats gameplay clip — ESP and aim assist in action",
-    caption: "Gameplay clip",
-    captionDesc: "ESP and aim in a live match",
+    "id": "hunger-gameplay-hook",
+    "hero": true,
+    "src": "/images/blog/hunger-gameplay-hook.webp",
+    "alt": "Hunger Cheats in match — ESP and gameplay modifiers active",
+    "caption": "Live match",
+    "captionDesc": "Overlay during extraction gameplay"
   },
   {
-    id: "robrun-gameplay-heist",
-    hero: true,
-    src: "/images/blog/robrun-gameplay-heist.webp",
-    alt: "ROB RUN heist gameplay with player ESP and soft aim enabled",
-    caption: "Heist run",
-    captionDesc: "Radar and soft aim during a job",
+    "id": "hunger-gameplay-extraction",
+    "hero": true,
+    "src": "/images/blog/hunger-gameplay-extraction.webp",
+    "alt": "HUNGER cheat interface showing ESP tabs and aimbot configuration",
+    "caption": "Menu overview",
+    "captionDesc": "ESP categories and combat settings"
   },
   {
-    id: "robrun-gameplay-pvp",
-    hero: true,
-    src: "/images/blog/robrun-gameplay-pvp.webp",
-    alt: "ROB RUN PvP firefight with ESP boxes and distance tags",
-    caption: "PvP fight",
-    captionDesc: "Player ESP in a squad clash",
+    "id": "hunger-gameplay-pvp",
+    "hero": true,
+    "src": "/images/blog/hunger-gameplay-pvp.webp",
+    "alt": "Hunger Cheats aimbot and ESP options for HUNGER on Windows",
+    "caption": "Aimbot setup",
+    "captionDesc": "Targeting, FOV and smoothing controls"
   },
   {
-    id: "robrun-gameplay-rob2",
-    hero: true,
-    src: "/images/blog/robrun-gameplay-rob2.webp",
-    alt: "ROB RUN robber vs cop chase with cheat overlay",
-    caption: "Getaway",
-    captionDesc: "Cops, loot routes and pressure",
+    "id": "hunger-gameplay-rob2",
+    "hero": true,
+    "src": "/images/blog/hunger-gameplay-rob2.webp",
+    "alt": "HUNGER world view with Hunger Cheats visual ESP enabled",
+    "caption": "World ESP",
+    "captionDesc": "Environmental and player awareness"
   },
   {
-    id: "robrun-skin-changer",
-    hero: true,
-    src: "/images/blog/robrun-skin-changer.webp",
-    alt: "ROB RUN skin changer interface — preview cosmetics on Steam PC",
-    caption: "Skin changer",
-    captionDesc: "Preview outfits before you commit",
-  },
+    "id": "hunger-skin-changer",
+    "hero": true,
+    "src": "/images/blog/hunger-skin-changer.webp",
+    "alt": "Hunger Cheats software interface — themes, scaling and profile settings",
+    "caption": "Interface",
+    "captionDesc": "Menu customization and configs"
+  }
 ] as const;
 
 export type MediaAsset = (typeof mediaLibrary)[number];
@@ -71,3 +71,8 @@ export function mediaById(id: string): MediaAsset {
 /** Hero carousel — skip marketing showcase still; first gameplay frame leads. */
 export const heroMediaLibrary = mediaLibrary.filter((m) => m.hero).slice(1);
 export const blogMediaLibrary = mediaLibrary;
+
+/** Rotate blog/product cover images across the approved set. */
+export function mediaForIndex(index: number): MediaAsset {
+  return mediaLibrary[Math.abs(index) % mediaLibrary.length];
+}

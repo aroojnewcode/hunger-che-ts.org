@@ -57,7 +57,7 @@ for (const [desc, paths] of descs) {
 
 import { BLOG_SUPPORT_OF } from './seo-support-config.mjs';
 
-const ORIGIN = 'https://getrobruncheats.net';
+const ORIGIN = 'https://hunger-cheats.org';
 
 for (const { slug, canonical } of BLOG_SUPPORT_OF) {
   const htmlPath = path.join(dist, 'blog', slug, 'index.html');
@@ -95,7 +95,7 @@ for (const m of forumSection.matchAll(/slug:\s*"([^"]+)"[\s\S]*?sourcePath:\s*"(
   }
 }
 
-const eliteInSitemap = /rob-run-cheats\/elite/.test(
+const eliteInSitemap = /hunger-cheats\/elite/.test(
   fs.existsSync(path.join(dist, 'sitemap-0.xml'))
     ? fs.readFileSync(path.join(dist, 'sitemap-0.xml'), 'utf8')
     : '',

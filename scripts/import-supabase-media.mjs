@@ -1,5 +1,5 @@
 /**
- * Download the approved ROB RUN screenshot set, wipe old hero/blog gameplay
+ * Download the approved HUNGER screenshot set, wipe old hero/blog gameplay
  * assets, write clean WebP masters, then optimize width variants.
  */
 import fs from 'node:fs';
@@ -11,73 +11,59 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const blogDir = path.join(root, 'public', 'images', 'blog');
 const widths = [320, 400, 512, 640, 960];
 
-const BASE =
-  'https://ooszazcwzmwhitdxwtom.supabase.co/storage/v1/object/public/seo-media-library/rob-run/f2609d45-0e57-4a51-9200-e519edcad54a';
+const SUPABASE =
+  'https://ooszazcwzmwhitdxwtom.supabase.co/storage/v1/object/public/seo-media-library/hunger';
 
-/** Approved public media — short local basenames + SEO alt text. */
+/** Approved public media — local basenames match existing site paths. */
 const MEDIA = [
   {
-    id: 'rob-run-esp-duel',
-    url: `${BASE}/1795387355118-zsv2tv-screenshot-2026-11-23-031556.webp`,
-    alt: 'ROB RUN shootout with player ESP boxes and robber name tags',
-    caption: 'Team fight ESP',
-    captionDesc: 'Boxes and tags in a live skirmish',
+    id: 'hunger-cheats-showcase',
+    url: `${SUPABASE}/cca2201a-cc10-4e8d-8111-5846274d9396/1796195033975-x3hde0-hunger-dma-cheat-full-showcase-esp-insta-search-aimbot-zorvex-1-12-screenshot.webp`,
+    alt: 'Hunger Cheats full menu — ESP, loot search, and aimbot settings on HUNGER Steam PC',
+    caption: 'Full toolkit',
+    captionDesc: 'ESP, aimbot and search in one menu',
   },
   {
-    id: 'rob-run-aim-overlay',
-    url: `${BASE}/1795387338829-i2jkzm-screenshot-2026-11-23-031639.webp`,
-    alt: 'ROB RUN soft aim circle and ESP skeleton on a mid-range target',
-    caption: 'Soft aim live',
-    captionDesc: 'FOV ring with skeleton ESP',
+    id: 'hunger-police-garage',
+    url: `${SUPABASE}/225f6a30-6122-4c29-9cf0-e9e2b7459c9b/1796293235591-6z8ygn-h1.webp`,
+    alt: 'HUNGER gameplay with player ESP overlays during an indoor encounter',
+    caption: 'Indoor PvP',
+    captionDesc: 'Player ESP in a close fight',
   },
   {
-    id: 'rob-run-menu-visuals',
-    url: `${BASE}/1795387049115-h4bhpo-screenshot-2026-11-23-031821.webp`,
-    alt: 'ROB RUN cheat menu Visuals tab with player ESP and skeleton toggles',
-    caption: 'Visuals menu',
-    captionDesc: 'Player ESP and bone overlays',
+    id: 'hunger-gameplay-hook',
+    url: `${SUPABASE}/f2609d45-0e57-4a51-9200-e519edcad54a/1796389686736-bsyw1l-hunger-7.webp`,
+    alt: 'Hunger Cheats in match — ESP and gameplay modifiers active',
+    caption: 'Live match',
+    captionDesc: 'Overlay during extraction gameplay',
   },
   {
-    id: 'rob-run-menu-world',
-    url: `${BASE}/1795387042722-tz30v0-screenshot-2026-11-23-031858.webp`,
-    alt: 'ROB RUN cheat World tab showing hero logic and cooldown ESP options',
+    id: 'hunger-gameplay-extraction',
+    url: `${SUPABASE}/cca2201a-cc10-4e8d-8111-5846274d9396/1796194972245-kb897a-hunger-dma-cheat-full-showcase-esp-insta-search-aimbot-zorvex-1-20-screenshot.webp`,
+    alt: 'HUNGER cheat interface showing ESP tabs and aimbot configuration',
+    caption: 'Menu overview',
+    captionDesc: 'ESP categories and combat settings',
+  },
+  {
+    id: 'hunger-gameplay-pvp',
+    url: `${SUPABASE}/cca2201a-cc10-4e8d-8111-5846274d9396/1796194950321-2f6nij-hunger-dma-cheat-full-showcase-esp-insta-search-aimbot-zorvex-1-34-screenshot.webp`,
+    alt: 'Hunger Cheats aimbot and ESP options for HUNGER on Windows',
+    caption: 'Aimbot setup',
+    captionDesc: 'Targeting, FOV and smoothing controls',
+  },
+  {
+    id: 'hunger-gameplay-rob2',
+    url: `${SUPABASE}/225f6a30-6122-4c29-9cf0-e9e2b7459c9b/1796293105264-6cw0f9-hunger-img-1.webp`,
+    alt: 'HUNGER world view with Hunger Cheats visual ESP enabled',
     caption: 'World ESP',
-    captionDesc: 'Abilities, mines, and map objects',
+    captionDesc: 'Environmental and player awareness',
   },
   {
-    id: 'rob-run-menu-aimbot',
-    url: `${BASE}/1795387033028-kpx1mv-screenshot-2026-11-23-031926.webp`,
-    alt: 'ROB RUN aimbot settings menu with smoothing and target presets',
-    caption: 'Aimbot menu',
-    captionDesc: 'Smoothing, FOV, and key binds',
-  },
-  {
-    id: 'rob-run-menu-misc',
-    url: `${BASE}/1795386981496-ejtdui-screenshot-2026-11-23-032033.webp`,
-    alt: 'ROB RUN cheat Misc tab with skin changer and utility modules',
-    caption: 'Misc & skins',
-    captionDesc: 'Skin changer and extras',
-  },
-  {
-    id: 'rob-run-map-control',
-    url: `${BASE}/1795386882037-7mxuyq-screenshot-2026-11-23-032159.webp`,
-    alt: 'ROB RUN online heists map with ESP markers on objectives and players',
-    caption: 'Objective ESP',
-    captionDesc: 'Control point awareness overlay',
-  },
-  {
-    id: 'rob-run-street-esp',
-    url: `${BASE}/1795386849550-jmrfd8-screenshot-2026-11-23-032325.webp`,
-    alt: 'ROB RUN urban lane with distance ESP readouts on multiple heroes',
-    caption: 'Street awareness',
-    captionDesc: 'Distance tags on a city lane',
-  },
-  {
-    id: 'rob-run-clutch-fight',
-    url: `${BASE}/1795386797756-23z56w-screenshot-2026-11-23-032550.webp`,
-    alt: 'ROB RUN close-quarters fight with ESP health bars and aim assist',
-    caption: 'Clutch range',
-    captionDesc: 'Health ESP in a tight duel',
+    id: 'hunger-skin-changer',
+    url: `${SUPABASE}/225f6a30-6122-4c29-9cf0-e9e2b7459c9b/1796293116018-zavkqj-hungerimg2.webp`,
+    alt: 'Hunger Cheats software interface — themes, scaling and profile settings',
+    caption: 'Interface',
+    captionDesc: 'Menu customization and configs',
   },
 ];
 
@@ -126,6 +112,7 @@ for (const item of MEDIA) {
   await writeMasterAndVariants(blogDir, item.id, buf);
   catalog.push({
     id: item.id,
+    hero: true,
     src: `/images/blog/${item.id}.webp`,
     alt: item.alt,
     caption: item.caption,
@@ -135,16 +122,22 @@ for (const item of MEDIA) {
 }
 
 const catalogPath = path.join(root, 'src', 'data', 'mediaLibrary.ts');
-const catalogTs = `/** Approved ROB RUN gameplay screenshots (Supabase import). */
+const catalogTs = `/** Approved HUNGER screenshots — Supabase import (hunger media library). */
 export const mediaLibrary = ${JSON.stringify(catalog, null, 2)} as const;
 
 export type MediaAsset = (typeof mediaLibrary)[number];
 
 export function mediaById(id: string): MediaAsset {
   const hit = mediaLibrary.find((m) => m.id === id);
-  if (!hit) throw new Error(\`Unknown media id: \${id}\`);
+  if (!hit) {
+    throw new Error(\`Unknown media id: \${id}\`);
+  }
   return hit;
 }
+
+/** Hero carousel — skip marketing showcase still; first gameplay frame leads. */
+export const heroMediaLibrary = mediaLibrary.filter((m) => m.hero).slice(1);
+export const blogMediaLibrary = mediaLibrary;
 
 /** Rotate blog/product cover images across the approved set. */
 export function mediaForIndex(index: number): MediaAsset {
@@ -153,10 +146,10 @@ export function mediaForIndex(index: number): MediaAsset {
 `;
 fs.writeFileSync(catalogPath, catalogTs, 'utf8');
 
-const heroTs = `import { mediaLibrary } from './mediaLibrary';
+const heroTs = `import { heroMediaLibrary } from './mediaLibrary';
 
-/** Homepage hero gameplay slides — approved screenshots only. */
-export const heroGameplayImages = mediaLibrary.map((img) => ({
+/** Homepage hero — Supabase HUNGER gameplay captures. */
+export const heroGameplayImages = heroMediaLibrary.map((img) => ({
   src: img.src,
   alt: img.alt,
   caption: img.caption,
@@ -165,4 +158,4 @@ export const heroGameplayImages = mediaLibrary.map((img) => ({
 `;
 fs.writeFileSync(path.join(root, 'src', 'data', 'heroGameplayImages.ts'), heroTs, 'utf8');
 
-console.log(`Imported ${catalog.length} images into hero/ + blog/ and wrote mediaLibrary.ts`);
+console.log(`Imported ${catalog.length} images into public/images/blog and updated mediaLibrary.ts`);

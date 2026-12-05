@@ -23,43 +23,29 @@ export const STATUS_LABEL: Record<StatusLevel, string> = {
 export const LIVE_STATUS_OVERALL: StatusLevel = 'online';
 
 export const LIVE_STATUS_HEADLINE =
-  'Loader and portal are online for the current Steam ROB RUN build.';
+  'Loader and portal are online for the current Steam HUNGER build.';
 
 export const LIVE_STATUS_PRODUCTS: StatusProductLine[] = [
   {
     id: 'lite',
-    name: 'ROB RUN Lite',
+    name: 'HUNGER Lite',
     status: 'online',
-    detail: 'Player ESP, map overlay, FOV',
-    href: '/products/rob-run-cheats/lite/',
+    detail: 'Player, infected & loot ESP',
+    href: '/products/hunger-cheats/lite/',
   },
   {
     id: 'pro',
-    name: 'ROB RUN Pro',
+    name: 'HUNGER Pro',
     status: 'online',
-    detail: 'Soft aim + full Lite stack',
-    href: '/products/rob-run-cheats/pro/',
-  },
-  {
-    id: 'skin',
-    name: 'Skin Changer',
-    status: 'online',
-    detail: 'Local cosmetic preview',
-    href: '/products/rob-run-cheats/unlock-all/',
+    detail: 'Aimbot + full Lite stack',
+    href: '/products/hunger-cheats/pro/',
   },
   {
     id: 'hwid',
     name: 'HWID Spoofer',
     status: 'online',
     detail: 'Spoof workflow + portal guide',
-    href: '/products/rob-run-cheats/hwid-spoofer/',
-  },
-  {
-    id: 'ugc',
-    name: 'UGC recovery',
-    status: 'online',
-    detail: 'Appeal workspace tools',
-    href: '/products/rob-run-cheats/ugc/',
+    href: '/products/hunger-cheats/hwid-spoofer/',
   },
 ];
 

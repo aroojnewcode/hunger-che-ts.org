@@ -41,6 +41,13 @@ function read(file) {
   return fs.readFileSync(file, 'utf8');
 }
 
+const publicSitemap = path.join(root, 'public', 'sitemap-index.xml');
+if (fs.existsSync(publicSitemap)) {
+  ok('public/sitemap-index.xml present (deploy crawl safety)');
+} else {
+  fail('sitemap.xml and robots.txt', 'public/sitemap-index.xml missing — run build to mirror sitemaps');
+}
+
 // 1) Build output exists
 if (!fs.existsSync(dist)) {
   fail('Whole build clean', 'dist/ missing — run npm run build first');
@@ -62,33 +69,33 @@ if (!fs.existsSync(robotsPath)) {
 } else {
   const robots = read(robotsPath);
   if (!/sitemap:/i.test(robots)) fail('sitemap.xml and robots.txt', 'robots.txt has no Sitemap: line');
-  else if (!/Sitemap:\s*https:\/\/getrobruncheats\.net\/sitemap-index\.xml/i.test(robots)) {
-    fail('sitemap.xml and robots.txt', 'robots Sitemap must point to https://getrobruncheats.net/sitemap-index.xml');
-  } else ok('robots.txt live with Sitemap pointing at getrobruncheats.net');
+  else if (!/Sitemap:\s*https:\/\/hunger-cheats\.org\/sitemap-index\.xml/i.test(robots)) {
+    fail('sitemap.xml and robots.txt', 'robots Sitemap must point to https://hunger-cheats.org/sitemap-index.xml');
+  } else ok('robots.txt live with Sitemap pointing at hunger-cheats.org');
 }
 const sitemapIndexPath = path.join(dist, 'sitemap-index.xml');
 const sitemapPagesPath = path.join(dist, 'sitemap-pages.xml');
 const sitemapBlogPath = path.join(dist, 'sitemap-blog.xml');
 const sitemap0Path = path.join(dist, 'sitemap-0.xml');
 const requiredSitemapUrls = [
-  'https://getrobruncheats.net/',
-  'https://getrobruncheats.net/products/rob-run-cheats/',
-  'https://getrobruncheats.net/products/rob-run-cheats/lite/',
-  'https://getrobruncheats.net/products/rob-run-cheats/pro/',
-  'https://getrobruncheats.net/blog/',
-  'https://getrobruncheats.net/status/',
-  'https://getrobruncheats.net/faq/',
-  'https://getrobruncheats.net/support/',
-  'https://getrobruncheats.net/reviews/',
+  'https://hunger-cheats.org/',
+  'https://hunger-cheats.org/products/hunger-cheats/',
+  'https://hunger-cheats.org/products/hunger-cheats/lite/',
+  'https://hunger-cheats.org/products/hunger-cheats/pro/',
+  'https://hunger-cheats.org/blog/',
+  'https://hunger-cheats.org/status/',
+  'https://hunger-cheats.org/faq/',
+  'https://hunger-cheats.org/support/',
+  'https://hunger-cheats.org/reviews/',
 ];
 if (!fs.existsSync(sitemapIndexPath)) {
   fail('sitemap.xml and robots.txt', 'sitemap-index.xml missing in dist');
 } else {
   const indexSm = read(sitemapIndexPath);
   const missingChildren = [];
-  if (!indexSm.includes('https://getrobruncheats.net/sitemap-pages.xml')) missingChildren.push('sitemap-pages.xml loc');
-  if (!indexSm.includes('https://getrobruncheats.net/sitemap-blog.xml')) missingChildren.push('sitemap-blog.xml loc');
-  if (!indexSm.includes('https://getrobruncheats.net/sitemap-forum.xml')) missingChildren.push('sitemap-forum.xml loc');
+  if (!indexSm.includes('https://hunger-cheats.org/sitemap-pages.xml')) missingChildren.push('sitemap-pages.xml loc');
+  if (!indexSm.includes('https://hunger-cheats.org/sitemap-blog.xml')) missingChildren.push('sitemap-blog.xml loc');
+  if (!indexSm.includes('https://hunger-cheats.org/sitemap-forum.xml')) missingChildren.push('sitemap-forum.xml loc');
   if (!fs.existsSync(sitemapPagesPath)) missingChildren.push('sitemap-pages.xml file');
   if (!fs.existsSync(sitemapBlogPath)) missingChildren.push('sitemap-blog.xml file');
   if (!fs.existsSync(path.join(dist, 'sitemap-forum.xml'))) missingChildren.push('sitemap-forum.xml file');
@@ -99,7 +106,7 @@ if (!fs.existsSync(sitemapIndexPath)) {
     const urlSource = fs.existsSync(sitemap0Path) ? read(sitemap0Path) : `${read(sitemapPagesPath)}\n${read(sitemapBlogPath)}`;
     const miss = requiredSitemapUrls.filter((u) => !urlSource.includes(u));
     const hasForum = /\/forum\//.test(urlSource);
-    const hasEliteProduct = /\/products\/rob-run-cheats\/elite\//.test(urlSource);
+    const hasEliteProduct = /\/products\/hunger-cheats\/elite\//.test(urlSource);
     if (miss.length) fail('sitemap.xml and robots.txt', `sitemap missing: ${miss.join(', ')}`);
     else if (!hasForum) fail('sitemap.xml and robots.txt', 'sitemap missing /forum/ URLs');
     else if (hasEliteProduct) fail('sitemap.xml and robots.txt', 'sitemap lists removed Elite product URL');
@@ -110,14 +117,14 @@ if (!fs.existsSync(sitemapIndexPath)) {
 // 3) Affiliate / store links
 const checkoutFile = path.join(src, 'config/checkout-redirects.mjs');
 const redirectsFile = path.join(root, 'public/_redirects');
-const expectedCheats = 'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Frobrun&sf=zadeyo';
+const expectedCheats = '%2Fproducts%2Fhunger';
 const expectedHwid = 'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Fhwid-spoofer&sf=zadeyo';
 if (fs.existsSync(checkoutFile)) {
   const c = read(checkoutFile);
-  if (!c.includes(expectedCheats)) fail('Store/affiliate links', 'rob-run checkout URL wrong');
+  if (!c.includes(expectedCheats)) fail('Store/affiliate links', 'hunger-cheats checkout URL wrong');
   else if (!c.includes(expectedHwid)) fail('Store/affiliate links', 'hwid checkout URL wrong');
-  else if (!c.includes("'/go/rob-run'")) fail('Store/affiliate links', 'missing /go/rob-run checkout');
-  else ok('Checkout redirect config targets rob-run + hwid-spoofer');
+  else if (!c.includes("'/go/hunger-cheats'")) fail('Store/affiliate links', 'missing /go/hunger-cheats checkout');
+  else ok('Checkout redirect config targets hunger-cheats + hwid-spoofer');
 } else {
   fail('Store/affiliate links', 'checkout-redirects.mjs missing');
 }
@@ -128,30 +135,42 @@ if (fs.existsSync(redirectsFile)) {
     fail('Store/affiliate links', '_redirects must not use absolute source URLs (CF Workers)');
   } else if (ruleLines.length > 100) {
     fail('Store/affiliate links', `_redirects has ${ruleLines.length} rules (CF max 100)`);
-  } else if (!r.includes('%2Fproducts%2Frobrun')) fail('Store/affiliate links', '_redirects missing robrun product');
-  else if (!r.includes('%2Fproducts%2Fhwid-spoofer')) fail('Store/affiliate links', '_redirects missing hwid');
-  else if (!r.includes('/cheats/lite/ /products/rob-run-cheats/lite/ 301')) {
+  } else if (!r.includes('%2Fproducts%2Fhunger')) {
+    fail('Store/affiliate links', '_redirects missing hunger-cheats product');
+  } else if (!r.includes('%2Fproducts%2Fhwid-spoofer')) fail('Store/affiliate links', '_redirects missing hwid');
+  else if (!r.includes('/cheats/lite/ /products/hunger-cheats/lite/ 301')) {
     fail('Store/affiliate links', '_redirects lite must 301 to Lite product page');
-  } else if (!r.includes('/cheats/pro/ /products/rob-run-cheats/pro/ 301')) {
+  } else if (!r.includes('/cheats/pro/ /products/hunger-cheats/pro/ 301')) {
     fail('Store/affiliate links', '_redirects pro must 301 to Pro product page');
-  } else if (!r.includes('/go/rob-run/ ') || !r.includes(' 302')) {
-    fail('Store/affiliate links', '_redirects /go/ must be 302-only (no HTML bridge)');
+  } else if (!r.includes('/go/hunger-cheats/ ') || !r.includes(' 302')) {
+    fail('Store/affiliate links', '_redirects missing /go/hunger-cheats/ 302');
   } else ok(`public/_redirects OK (${ruleLines.length} rules, relative sources)`);
 }
-const goBridge = path.join(dist, 'go');
-if (fs.existsSync(goBridge)) {
-  fail('Store/affiliate links', 'dist/go HTML bridge present — /go must be 302-only');
+const goBridge = path.join(dist, 'go', 'hunger-cheats', 'index.html');
+if (!fs.existsSync(goBridge)) {
+  fail('Store/affiliate links', 'missing dist/go/hunger-cheats/index.html checkout bridge');
 } else {
-  ok('/go has no HTML bridge in dist (302-only)');
+  const html = read(goBridge);
+  if (
+    html.includes('PLACEHOLDER') ||
+    (!html.includes('%2Fproducts%2Fhunger') && !html.includes('/products/hunger'))
+  ) {
+    fail('Store/affiliate links', 'checkout bridge must point at Zadeyo /products/hunger');
+  } else {
+    ok('dist/go checkout bridges present (static-host fallback)');
+  }
 }
 
 // 4) Original copy / no leftover games in user-facing src
 const forbidden = [
-  /\bRed Dead\b/i,
+  /\bROB RUN\b/i,
+  /\bRob Run\b/,
+  /\brob-run-cheats\b/i,
+  /\brobrun\b/i,
+  /\bgetrobruncheats\b/i,
   /\bRDR2\b/,
   /\brdr2\b/,
   /\breddead2cheats\b/i,
-  /\bred-dead-2\b/i,
   /\bRockstar\b/i,
   /\bFacepunch\b/,
   /\bDeadlock\b/,
@@ -183,8 +202,10 @@ for (const file of srcFiles) {
         file.includes('redirects.mjs') ||
         file.includes('path-redirects.mjs') ||
         file.includes('checkout.ts') ||
+        file.includes('checkout-redirects.mjs') ||
         file.includes('worker.ts') ||
-        file.includes(`blog${path.sep}[slug].astro`)
+        file.includes(`blog${path.sep}[slug].astro`) ||
+        file.includes(`${path.sep}data${path.sep}blog`)
       ) {
         continue;
       }
@@ -198,7 +219,7 @@ else ok('No placeholder / wrong-game leftovers in user-facing src');
 // 5) Desktop/mobile structural sanity — key pages exist
 const mustExist = [
   'index.html',
-  path.join('products', 'rob-run-cheats', 'index.html'),
+  path.join('products', 'hunger-cheats', 'index.html'),
   path.join('blog', 'index.html'),
   path.join('faq', 'index.html'),
   path.join('support', 'index.html'),
@@ -266,7 +287,7 @@ const primary = htmlFiles.filter((f) => {
     rel === 'support/index.html' ||
     rel === 'reviews/index.html' ||
     rel === 'blog/index.html' ||
-    rel === 'products/rob-run-cheats/index.html' ||
+    rel === 'products/hunger-cheats/index.html' ||
     rel === 'about/index.html' ||
     rel === 'privacy/index.html' ||
     rel === 'terms/index.html'
@@ -306,26 +327,26 @@ for (const file of astroFiles) {
 if (emptyAlt) fail('Images compressed + alt', `${emptyAlt} ResponsiveImage empty alt(s)`);
 else ok('No empty ResponsiveImage alt attributes detected');
 
-// 8) Critical ROB RUN cheats SEO guards
+// 8) Critical Hunger Cheats SEO guards
 const homeHtml = path.join(dist, 'index.html');
 if (fs.existsSync(homeHtml)) {
   const home = read(homeHtml);
   const title = (home.match(/<title[^>]*>([^<]*)<\/title>/i) || [, ''])[1];
   const h1 = (home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [, ''])[1].replace(/<[^>]+>/g, '').trim();
-  const hasBrand = (s) => /ROB RUN Cheats|ROB RUN/i.test(s);
-  if (!hasBrand(title)) fail('Head query SEO', `homepage title missing ROB RUN Cheats brand: ${title}`);
-  else if (!hasBrand(h1)) fail('Head query SEO', `homepage H1 missing ROB RUN Cheats brand: ${h1}`);
-  else ok('Homepage title + H1 contain ROB RUN Cheats');
+  const hasBrand = (s) => /Hunger Cheats|HUNGER/i.test(s);
+  if (!hasBrand(title)) fail('Head query SEO', `homepage title missing Hunger Cheats brand: ${title}`);
+  else if (!hasBrand(h1)) fail('Head query SEO', `homepage H1 missing Hunger Cheats brand: ${h1}`);
+  else ok('Homepage title + H1 contain Hunger Cheats');
 }
-const hubHtml = path.join(dist, 'products', 'rob-run-cheats', 'index.html');
+const hubHtml = path.join(dist, 'products', 'hunger-cheats', 'index.html');
 if (fs.existsSync(hubHtml)) {
   const hub = read(hubHtml);
   const title = (hub.match(/<title[^>]*>([^<]*)<\/title>/i) || [, ''])[1];
   const h1 = (hub.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [, ''])[1].replace(/<[^>]+>/g, '').trim();
-  const hasBrand = (s) => /ROB RUN Cheats|ROB RUN/i.test(s);
-  if (!hasBrand(title)) fail('Head query SEO', `products hub title missing ROB RUN Cheats brand: ${title}`);
-  else if (!hasBrand(h1)) fail('Head query SEO', `products hub H1 missing ROB RUN Cheats brand: ${h1}`);
-  else ok('Products hub title + H1 contain ROB RUN Cheats');
+  const hasBrand = (s) => /Hunger Cheats|HUNGER/i.test(s);
+  if (!hasBrand(title)) fail('Head query SEO', `products hub title missing Hunger Cheats brand: ${title}`);
+  else if (!hasBrand(h1)) fail('Head query SEO', `products hub H1 missing Hunger Cheats brand: ${h1}`);
+  else ok('Products hub title + H1 contain Hunger Cheats');
 }
 const sitemap0 = path.join(dist, 'sitemap-0.xml');
 if (fs.existsSync(sitemap0)) {

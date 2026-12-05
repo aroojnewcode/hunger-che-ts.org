@@ -3,12 +3,16 @@
  * Used by audit-seo-duplicates.mjs after build.
  */
 export const BLOG_SUPPORT_OF = [
-  { slug: 'undetected-rob-run-cheats', canonical: '/blog/are-rob-run-cheats-safe/' },
+  { slug: 'undetected-hunger-cheats', canonical: '/blog/are-hunger-cheats-safe/' },
   { slug: 'elite', canonical: '/blog/lite-vs-pro/' },
-  { slug: 'rob-run-aimbot-silent-magic-bullet', canonical: '/blog/aimbot/' },
-  { slug: 'rob-run-loot-aim', canonical: '/blog/loot/' },
-  { slug: 'rob-run-esp-wallhack', canonical: '/blog/esp/' },
-  { slug: 'rob-run-anti-cheat-undetected', canonical: '/blog/are-rob-run-cheats-safe/' },
+  { slug: 'hunger-aimbot-silent-magic-bullet', canonical: '/blog/aimbot/' },
+  { slug: 'hunger-loot-aim', canonical: '/blog/loot/' },
+  { slug: 'hunger-esp-wallhack', canonical: '/blog/esp/' },
+  { slug: 'hunger-anti-cheat-undetected', canonical: '/blog/are-hunger-cheats-safe/' },
+  { slug: 'vehicles', canonical: '/blog/loot/' },
+  { slug: 'cameras', canonical: '/blog/esp/' },
+  { slug: 'money', canonical: '/blog/loot/' },
+  { slug: 'dupe', canonical: '/blog/money/' },
 ];
 
 /** Forum thread slugs that mirror a blog guide (detail pages are noindex). */

@@ -2,7 +2,7 @@
 export function catalogCardTitle(slug: string, fallback: string): string {
   switch (slug) {
     case 'elite':
-      return 'ROB RUN Cheats';
+      return 'Hunger Cheats';
     case 'hwid-spoofer':
       return 'HWID Spoofer';
     case 'ugc':

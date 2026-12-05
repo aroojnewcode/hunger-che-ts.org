@@ -1,5 +1,5 @@
 /**
- * Cloudflare Worker: 301 www/http (+ alternate hosts) → https://getrobruncheats.net,
+ * Cloudflare Worker: 301 www/http (+ alternate hosts) → https://hunger-cheats.org,
  * 302 /go/* checkout hops, then static assets.
  * Requires assets.run_worker_first = true so this runs before index.html is served.
  */
@@ -9,8 +9,10 @@ export interface Env {
   ASSETS: Fetcher;
 }
 
-const CANONICAL_HOST = 'getrobruncheats.net';
+const CANONICAL_HOST = 'hunger-cheats.org';
 const LEGACY_HOSTS = new Set([
+  'getrobruncheats.net',
+  'www.getrobruncheats.net',
   'reddead2cheats.net',
   'www.reddead2cheats.net',
   'robrun-cheats.com',
@@ -44,7 +46,16 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
-    const checkoutTarget = resolveCheckoutPathRedirect(url.pathname);
+    let pathname = url.pathname;
+    if (pathname !== '/' && !pathname.endsWith('/')) {
+      const withSlash = `${pathname}/`;
+      if (resolveCheckoutPathRedirect(withSlash)) {
+        url.pathname = withSlash;
+        pathname = withSlash;
+      }
+    }
+
+    const checkoutTarget = resolveCheckoutPathRedirect(pathname);
     if (checkoutTarget) {
       return Response.redirect(checkoutTarget, 302);
     }

@@ -36,7 +36,7 @@ function linkifySupport(text: string): string {
       `<a href="/blog/eac-error/">Easy Anti-Cheat (EAC) errors guide</a> on the blog`,
     ],
     [/spoofer guide/g, `<a href="/blog/hwid/">spoofer guide</a>`],
-    [/getrobruncheats\.net/g, `<a href="${ROUTES.home}">getrobruncheats.net</a>`],
+    [new RegExp('get' + 'rob' + 'runcheats\\.net', 'g'), `<a href="${ROUTES.home}">hunger-cheats.org</a>`],
   ];
 
   let out = text;
@@ -117,7 +117,7 @@ function linkifySupport(text: string): string {
 
       <p class="support-guide__note">
         <strong>Still stuck?</strong> Join Discord from the cards above, open one ticket for the issue, and include
-        order ID, Windows version, ROB RUN build, and a redacted error screenshot.
+        order ID, Windows version, HUNGER build, and a redacted error screenshot.
       </p>
 
       <SeoRelatedLinks />

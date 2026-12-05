@@ -12,12 +12,12 @@ export interface SeoIntentRow {
 
 export const SEO_INTENT_MAP: SeoIntentRow[] = [
   {
-    intent: 'Buy / transactional ROB RUN cheats',
-    primaryPath: '/products/rob-run-cheats/',
+    intent: 'Buy / transactional Hunger Cheats',
+    primaryPath: '/products/hunger-cheats/',
     primaryLabel: 'Products hub',
     secondary: [
-      { path: '/products/rob-run-cheats/pro/', label: 'Pro soft aim' },
-      { path: '/products/rob-run-cheats/lite/', label: 'Lite ESP' },
+      { path: '/products/hunger-cheats/pro/', label: 'Pro soft aim' },
+      { path: '/products/hunger-cheats/lite/', label: 'Lite ESP' },
       { path: '/blog/buy-guide/', label: 'Buy guide' },
       { path: '/status/', label: 'Loader status' },
     ],
@@ -25,8 +25,8 @@ export const SEO_INTENT_MAP: SeoIntentRow[] = [
   },
   {
     intent: 'Safe / status / ban risk',
-    primaryPath: '/blog/are-rob-run-cheats-safe/',
-    primaryLabel: 'Are ROB RUN cheats safe?',
+    primaryPath: '/blog/are-hunger-cheats-safe/',
+    primaryLabel: 'Are Hunger Cheats safe?',
     secondary: [
       { path: '/status/', label: 'Live status' },
       { path: '/blog/patch-day/', label: 'Patch day' },
@@ -35,19 +35,19 @@ export const SEO_INTENT_MAP: SeoIntentRow[] = [
   },
   {
     intent: 'HWID / hardware ban recovery',
-    primaryPath: '/products/rob-run-cheats/hwid-spoofer/',
+    primaryPath: '/products/hunger-cheats/hwid-spoofer/',
     primaryLabel: 'HWID Spoofer product',
     secondary: [
       { path: '/blog/hwid/', label: 'HWID setup guide' },
-      { path: '/products/rob-run-cheats/utilities/', label: 'Utilities hub' },
+      { path: '/products/hunger-cheats/utilities/', label: 'Utilities hub' },
     ],
     rule: 'Commercial HWID queries → product; how-to → blog.',
   },
   {
     intent: 'Account / UGC recovery',
-    primaryPath: '/products/rob-run-cheats/ugc/',
+    primaryPath: '/products/hunger-cheats/ugc/',
     primaryLabel: 'UGC product',
-    secondary: [{ path: '/products/rob-run-cheats/utilities/', label: 'Utilities hub' }],
+    secondary: [{ path: '/products/hunger-cheats/utilities/', label: 'Utilities hub' }],
     rule: 'UGC buy intent stays on UGC.',
   },
   {
@@ -57,7 +57,7 @@ export const SEO_INTENT_MAP: SeoIntentRow[] = [
     secondary: [
       { path: '/blog/bones/', label: 'Bone priority' },
       { path: '/blog/fov/', label: 'FOV tuning' },
-      { path: '/products/rob-run-cheats/pro/', label: 'Pro tier' },
+      { path: '/products/hunger-cheats/pro/', label: 'Pro tier' },
     ],
     rule: 'Silent/magic bullet post is noindex support only.',
   },
@@ -68,7 +68,7 @@ export const SEO_INTENT_MAP: SeoIntentRow[] = [
     secondary: [
       { path: '/blog/loot/', label: 'Loot ESP' },
       { path: '/blog/map-overlay/', label: 'Map overlay' },
-      { path: '/products/rob-run-cheats/lite/', label: 'Lite tier' },
+      { path: '/products/hunger-cheats/lite/', label: 'Lite tier' },
     ],
     rule: 'Wallhack keyword post is noindex support; deep setup stays on /blog/esp/.',
   },
@@ -77,7 +77,7 @@ export const SEO_INTENT_MAP: SeoIntentRow[] = [
     primaryPath: '/blog/lite-vs-pro/',
     primaryLabel: 'Lite vs Pro',
     secondary: [
-      { path: '/products/rob-run-cheats/', label: 'Products hub' },
+      { path: '/products/hunger-cheats/', label: 'Products hub' },
       { path: '/blog/buy-guide/', label: 'Checkout walkthrough' },
     ],
     rule: 'Legacy /elite/ URL redirects or noindexes here.',
@@ -90,9 +90,9 @@ export const SEO_INTENT_MAP: SeoIntentRow[] = [
     rule: 'Status is the single source of truth after EAC updates.',
   },
   {
-    intent: 'Map overlay / minimap hack',
+    intent: '2D radar / map overlay',
     primaryPath: '/blog/map-overlay/',
-    primaryLabel: 'Map overlay guide',
+    primaryLabel: '2D radar guide',
     secondary: [
       { path: '/blog/esp/', label: 'ESP guide' },
       { path: '/blog/vehicles/', label: 'Vehicle ESP' },
@@ -114,7 +114,7 @@ export const SEO_INTENT_MAP: SeoIntentRow[] = [
     primaryPath: '/blog/free/',
     primaryLabel: 'Free cheats risks',
     secondary: [
-      { path: '/blog/are-rob-run-cheats-safe/', label: 'Safety guide' },
+      { path: '/blog/are-hunger-cheats-safe/', label: 'Safety guide' },
       { path: '/blog/buy-guide/', label: 'Official checkout' },
     ],
     rule: 'Free-download intent → risk education, then safe checkout path.',

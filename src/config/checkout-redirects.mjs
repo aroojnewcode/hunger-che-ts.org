@@ -1,24 +1,31 @@
-/** Checkout destinations keyed by internal product id (affiliate go links). */
+/**
+ * Zadeyo affiliate checkout (UROOJ).
+ * hunger → Lite, Pro, hero, header, and all main “Get access” CTAs.
+ * ugc / cloudDma / hwidSpoofer / skinChanger → matching product pages only.
+ */
 export const CHECKOUT_URLS = {
-  robRun: 'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Frobrun&sf=zadeyo',
-  cloudDma: 'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Fcloud-dma&sf=zadeyo',
-  skinChanger: 'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Fskin-changer&sf=zadeyo',
+  hungerCheats:
+    'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Fhunger&sf=zadeyo',
   hwidSpoofer: 'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Fhwid-spoofer&sf=zadeyo',
+  skinChanger: 'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Fskin-changer&sf=zadeyo',
   ugc: 'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Fugc&sf=zadeyo',
+  cloudDma: 'https://zadeyo.com/go/UROOJ?to=%2Fproducts%2Fcloud-dma&sf=zadeyo',
 };
 
 /** Checkout paths → external product URLs (Node serve, CF _redirects, Astro middleware). */
 export const CHECKOUT_PATH_REDIRECTS = new Map([
-  ['/go/rob-run', CHECKOUT_URLS.robRun],
-  ['/go/rob-run/', CHECKOUT_URLS.robRun],
-  ['/go/cloud-dma', CHECKOUT_URLS.cloudDma],
-  ['/go/cloud-dma/', CHECKOUT_URLS.cloudDma],
-  ['/go/skin-changer', CHECKOUT_URLS.skinChanger],
-  ['/go/skin-changer/', CHECKOUT_URLS.skinChanger],
+  ['/go/hunger-cheats', CHECKOUT_URLS.hungerCheats],
+  ['/go/hunger-cheats/', CHECKOUT_URLS.hungerCheats],
   ['/go/hwid-spoofer', CHECKOUT_URLS.hwidSpoofer],
   ['/go/hwid-spoofer/', CHECKOUT_URLS.hwidSpoofer],
+  ['/go/skin-changer', CHECKOUT_URLS.skinChanger],
+  ['/go/skin-changer/', CHECKOUT_URLS.skinChanger],
   ['/go/ugc', CHECKOUT_URLS.ugc],
   ['/go/ugc/', CHECKOUT_URLS.ugc],
+  ['/go/cloud-dma', CHECKOUT_URLS.cloudDma],
+  ['/go/cloud-dma/', CHECKOUT_URLS.cloudDma],
+  ['/go/rob-run', CHECKOUT_URLS.hungerCheats],
+  ['/go/rob-run/', CHECKOUT_URLS.hungerCheats],
 ]);
 
 export function resolveCheckoutPathRedirect(pathname) {

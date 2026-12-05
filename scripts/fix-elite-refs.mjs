@@ -19,8 +19,8 @@ walk(path.join(root, 'src'));
 for (const f of [path.join(root, 'public/llms.txt')]) if (fs.existsSync(f)) files.push(f);
 
 const replacements = [
-  [/\/products\/rob-run-cheats\/elite\//g, '/products/rob-run-cheats/pro/'],
-  [/\/products\/rob-run-cheats\/elite/g, '/products/rob-run-cheats/pro/'],
+  [/\/products\/hunger-cheats\/elite\//g, '/products/hunger-cheats/pro/'],
+  [/\/products\/hunger-cheats\/elite/g, '/products/hunger-cheats/pro/'],
   [/\[Elite\]\(\/blog\/elite\/\)/g, '[Lite vs Pro](/blog/lite-vs-pro/)'],
   [/\[Elite tier guide\]\(\/blog\/elite\/\)/g, '[Lite vs Pro](/blog/lite-vs-pro/)'],
   [/\[elite tier guide\]\(\/blog\/elite\/\)/gi, '[Lite vs Pro](/blog/lite-vs-pro/)'],

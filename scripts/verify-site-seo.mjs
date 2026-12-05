@@ -9,7 +9,7 @@ import { PATH_REDIRECTS } from '../src/config/path-redirects.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
-const ORIGIN = 'https://getrobruncheats.net';
+const ORIGIN = 'https://hunger-cheats.org';
 const failures = [];
 const passes = [];
 
@@ -94,12 +94,12 @@ for (const name of ['robots.txt', 'llms.txt', 'sitemap-index.xml']) {
 }
 
 const robots = fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8');
-if (!/Sitemap:\s*https:\/\/getrobruncheats\.net\/sitemap-index\.xml/i.test(robots)) {
+if (!/Sitemap:\s*https:\/\/hunger-cheats\.org\/sitemap-index\.xml/i.test(robots)) {
   fail('robots.txt', 'Sitemap line wrong');
 } else ok('robots.txt Sitemap URL');
 
 const llms = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
-if (!/getrobruncheats\.net/.test(llms) || /\/products\/rob-run-cheats\/elite\//.test(llms)) {
+if (!/hunger-cheats\.org/.test(llms) || /\/products\/hunger-cheats\/elite\//.test(llms)) {
   fail('llms.txt', 'stale or dead elite product links');
 } else ok('llms.txt on-domain URLs');
 

@@ -1,133 +1,144 @@
-/** * Unique titles, meta descriptions (≤150 chars), and on-page H1/H2 per route. * Aligned to ROB RUN cheat SERPs: ESP, aimbot, radar, loot ESP, EAC, HWID. */ export interface PageSeoEntry {
+/**
+ * Unique titles, meta descriptions (≤150 chars), and on-page H1/H2 per route.
+ * Aligned to Hunger cheat SERPs: ESP, aimbot, radar, loot ESP, EAC, HWID.
+ */
+export interface PageSeoEntry {
   title: string;
   description: string;
   h1: string;
-  /** Optional visible subheading (e.g. blog index). */ h2?: string;
+  /** Optional visible subheading (e.g. blog index). */
+  h2?: string;
 }
+
 export const META_DESC_MAX = 150;
+
 export const PAGE_SEO: Record<string, PageSeoEntry> = {
-  "/": {
-    title: "ROB RUN Cheats 2026 | ESP, Aimbot & HWID Spoofer",
+  '/': {
+    title: 'Hunger Cheats for HUNGER (2026) | Aimbot, ESP & Wallhack',
     description:
-      "ROB RUN cheats for Steam PC—Lite ESP, Pro soft aim, spoofer and skin tools. Check live status, compare tiers, buy when the loader is online.",
-    h1: "ROB RUN Cheats & Hacks",
+      'HUNGER on Steam PC: private aimbot, player ESP, infected & loot wallhack, HWID tools. Pick Lite or Pro—check status first, then buy.',
+    h1: 'Hunger Cheats',
   },
-  "/products/rob-run-cheats/": {
-    title: "Buy ROB RUN Cheats | Lite ESP, Pro Aimbot & Spoofer",
+  '/products/hunger-cheats/': {
+    title: 'Buy Hunger Cheats | Lite ESP, Pro Aimbot & Utilities',
     description:
-      "Compare ROB RUN cheat tiers, Lite ESP, Pro soft aim, skin changer, HWID spoofer & UGC. Checkout and patch-day updates.",
-    h1: "Buy ROB RUN Cheats",
+      'Shop HUNGER Lite ESP or Pro aimbot on Steam PC. About $35/30 days or $150 lifetime on checkout—verify live status before you pay.',
+    h1: 'Buy Hunger Cheats',
   },
-  "/products/rob-run-cheats/lite/": {
-    title: "ROB RUN Lite Cheats | ESP & Map Overlay",
+  '/products/hunger-cheats/lite/': {
+    title: 'HUNGER Lite Cheat | Player, Infected & Loot ESP',
     description:
-      "ROB RUN Lite hacks: player ESP, map overlay and FOV camera for heists and cop chases. Entry tier without soft aim on Windows Steam.",
-    h1: "ROB RUN Lite Hacks, ESP & Map Overlay",
+      'Lite tier: player ESP, infected tags, chest/crate loot ESP, 2D radar & stream-proof overlay—awareness without aimbot on Steam PC.',
+    h1: 'HUNGER Lite ESP',
   },
-  "/products/rob-run-cheats/pro/": {
-    title: "ROB RUN Pro Cheats | Soft Aim & ESP Suite",
+  '/products/hunger-cheats/pro/': {
+    title: 'HUNGER Pro Cheat | Aimbot, Triggerbot & Full ESP',
     description:
-      "ROB RUN Pro hacks: soft aim, aim assist and full Lite ESP on Windows Steam. Popular tier for heists, robber runs and PvP.",
-    h1: "ROB RUN Pro Hacks, Soft Aim & ESP",
+      'Pro adds aimbot, bullet prediction, triggerbot, no recoil & no spread on top of Lite ESP. Private menu for Windows Steam HUNGER runs.',
+    h1: 'HUNGER Pro Aimbot & ESP',
   },
-  "/products/rob-run-cheats/unlock-all/": {
-    title: "ROB RUN Skin Changer | Local Cosmetic Preview",
+  '/products/hunger-cheats/unlock-all/': {
+    title: 'HUNGER Skin Changer | Unlock All Cosmetics Preview',
     description:
-      "Buy ROB RUN skin changer: preview skins and cosmetics locally on your client. Standalone checkout, see limits before you buy.",
-    h1: "ROB RUN Skin Changer & Unlock All",
+      'Preview HUNGER skins and menu cosmetics on your client before you buy. Standalone checkout—see what is local-only vs live servers.',
+    h1: 'HUNGER Skin Changer & Unlock All',
   },
-  "/products/rob-run-cheats/hwid-spoofer/": {
-    title: "ROB RUN HWID Spoofer | Beat Easy Anti-Cheat HWID Ban",
+  '/products/hunger-cheats/hwid-spoofer/': {
+    title: 'HUNGER HWID Spoofer | Fix EAC Hardware Ban',
     description:
-      "Reset disk, MAC & GPU IDs after EAC hardware flags. ROB RUN HWID spoofer with portal setup guides and Discord support on getrobruncheats.net.",
-    h1: "ROB RUN HWID Spoofer, Reset Hardware Ban",
+      'Reset disk, MAC & GPU IDs after Easy Anti-Cheat HWID flags. Step-by-step spoofer guides plus Discord help on hunger-cheats.org.',
+    h1: 'HUNGER HWID Spoofer, Reset Hardware Ban',
   },
-  "/products/rob-run-cheats/ugc/": {
-    title: "ROB RUN UGC Tools | Account & Ban Appeal Help",
+  '/products/hunger-cheats/ugc/': {
+    title: 'HUNGER UGC | Steam & EAC Ban Appeal Help',
     description:
-      "Organize Steam and EAC ban appeals with ROB RUN UGC recovery tools, case docs, status tracking & appeal workflows before you rebuy.",
-    h1: "ROB RUN UGC, Account Recovery & Appeals",
+      'Organize Steam and EAC appeals with case notes, evidence checklists & status tracking—know your odds before you rebuy keys.',
+    h1: 'HUNGER UGC, Account Recovery & Appeals',
   },
-  "/products/rob-run-cheats/utilities/": {
-    title: "ROB RUN Utilities | HWID Spoofer, UGC & Skin Unlock",
+  '/products/hunger-cheats/utilities/': {
+    title: 'HUNGER Utilities | Compare Spoofer & Skin Tools',
     description:
-      "Buy ROB RUN utility cheats: HWID spoofer vs UGC recovery, skin changer, feature lists & checkout links.",
-    h1: "ROB RUN Cheat Utilities, HWID & UGC",
+      'Side-by-side HWID spoofer, skin changer & Cloud DMA add-ons. Feature lists, honest limits & checkout links for HUNGER utilities.',
+    h1: 'HUNGER Cheat Utilities, HWID',
   },
-  "/blog/": {
-    title: "ROB RUN Cheat Guides 2026 | ESP, Aimbot & Setup",
+  '/blog/': {
+    title: 'HUNGER Cheat Guides (2026) | ESP, Aimbot & EAC',
     description:
-      "ROB RUN hacks guides: aimbot vs ESP, loot radar, EAC patch day, HWID reset & checkout, written for Windows Steam buyers.",
-    h1: "ROB RUN Cheat & Hack Guides",
-    h2: "ESP, Aimbot & HWID Help",
+      'Expert guides for HUNGER cheats: ESP vs aimbot, loot radar, patch day, HWID reset, checkout safety & EAC realism on Steam PC.',
+    h1: 'HUNGER Cheat & Hack Guides',
+    h2: 'ESP, Aimbot & HWID Help',
   },
-  "/forum/": {
-    title: "ROB RUN Cheats Forum | ESP, Tier & Patch Q&A",
+  '/forum/': {
+    title: 'Hunger Cheats Forum | Lite vs Pro & Loader Q&A',
     description:
-      "Community Q&A for ROB RUN on PC, ESP presets, soft aim smoothing, EAC errors, Lite vs Pro tiers and loader setup tips.",
-    h1: "ROB RUN Cheats Forum, Buyer Q&A",
+      'Buyer threads on HUNGER ESP presets, aimbot smoothing, EAC errors, tier picks & loader setup—community answers before checkout.',
+    h1: 'Hunger Cheats Forum, Buyer Q&A',
   },
-  "/reviews/": {
-    title: "ROB RUN Cheats Reviews 2026 | Lite, Pro & Spoofer",
+  '/reviews/': {
+    title: 'Hunger Cheats Reviews | Lite, Pro & Spoofer Ratings',
     description:
-      "Verified-style buyer notes for ROB RUN Lite, Pro, HWID spoofer & utilities after checkout, what worked, patch speed & support quality.",
-    h1: "ROB RUN Cheats Reviews & Ratings",
+      'Real buyer ratings for HUNGER Lite, Pro, HWID spoofer & utilities—patch speed, support quality & what worked after checkout.',
+    h1: 'Hunger Cheats Reviews & Ratings',
   },
-  "/faq/": {
-    title: "ROB RUN Cheats FAQ | Ban Risk, EAC & Checkout",
+  '/faq/': {
+    title: 'Hunger Cheats FAQ | Ban Risk, EAC & Pricing',
     description:
-      "Answers before you buy ROB RUN hacks: Windows setup, Steam-only play, ban risk, loader delivery, HWID spoofer use & refund rules.",
-    h1: "ROB RUN Cheats FAQ",
+      'Pre-purchase FAQ: Windows setup, Steam-only play, ban risk, monthly vs lifetime keys, loader delivery & HWID spoofer rules.',
+    h1: 'Hunger Cheats FAQ',
   },
-  "/terms/": {
-    title: "ROB RUN Cheats Terms of Sale | License & Refunds",
+  '/terms/': {
+    title: 'Hunger Cheats Terms of Sale | License & Refunds',
     description:
-      "License terms for ROB RUN hack purchases, personal use, delivery, refunds, ban disclaimer and acceptable use on getrobruncheats.net.",
-    h1: "Terms of Sale",
+      'Terms for Hunger Cheats licenses: personal use, digital delivery, refund limits, ban disclaimers & acceptable use on hunger-cheats.org.',
+    h1: 'Terms of Sale',
   },
-  "/about/": {
-    title: "About ROB RUN Cheats | getrobruncheats.net Store",
+  '/about/': {
+    title: 'About Hunger Cheats | Editors, Status & Trust',
     description:
-      "Who runs ROB RUN Cheats: tiered ESP & aimbot products, utilities, patch-day loader updates and 24/7 Discord buyer support.",
-    h1: "About ROB RUN Cheats",
+      'Meet the hunger-cheats.org editorial team—how we verify status after EAC patches and why we are not affiliated with Valve or GOOD FUN.',
+    h1: 'About Hunger Cheats',
   },
-  "/status/": {
-    title: "Live Status | ROB RUN Cheats Loader Online",
+  '/status/': {
+    title: 'HUNGER Cheat Status | Lite, Pro & Loader Online',
     description:
-      "Check whether ROB RUN Lite, Pro, skin changer, HWID spoofer and UGC tools are online before checkout or launch.",
-    h1: "Live status",
+      'Live hunger-cheats.org status for Lite, Pro & utilities—online, testing or offline. Check here before checkout or injecting after patches.',
+    h1: 'Live status',
   },
-  "/support/": {
-    title: "ROB RUN Cheats Support | Loader & Checkout Help",
+  '/support/': {
+    title: 'Hunger Cheats Support | Discord Tickets & Setup',
     description:
-      "Discord support for ROB RUN loaders, EAC init errors, HWID spoofer setup, missing portal access. Open a ticket with order ID ready.",
-    h1: "ROB RUN Cheats Support",
+      'Open a Discord ticket for loader setup, EAC errors, checkout issues or HWID spoofer help. Include order ID, Windows build & patch date.',
+    h1: 'Hunger Cheats Support',
   },
-  "/privacy/": {
-    title: "Privacy Policy | getrobruncheats.net",
+  '/privacy/': {
+    title: 'Privacy Policy | hunger-cheats.org',
     description:
-      "How getrobruncheats.net uses cookies, analytics, Discord tickets and checkout partners, and what data we retain when you browse or buy.",
-    h1: "Privacy Policy",
+      'How hunger-cheats.org handles cookies, analytics, Discord tickets & checkout partners—and what we store when you browse or buy.',
+    h1: 'Privacy Policy',
   },
-  "/404/": {
-    title: "Page Not Found | ROB RUN Cheats",
+  '/404/': {
+    title: 'Page Not Found | Hunger Cheats',
     description:
-      "This page is missing. Head back to ROB RUN cheats, products, buy guides or support on getrobruncheats.net.",
-    h1: "Page not found",
+      'That URL is gone. Return to Hunger Cheats home, product hub, guides or support to find ESP, aimbot & utility checkout on Steam PC.',
+    h1: 'Page not found',
   },
 };
+
 export function normalizeSeoPath(pathname: string): string {
-  let path = pathname || "/";
-  if (!path.startsWith("/")) path = `/${path}`;
-  if (path !== "/" && !path.endsWith("/")) path = `${path}/`;
+  let path = pathname || '/';
+  if (!path.startsWith('/')) path = `/${path}`;
+  if (path !== '/' && !path.endsWith('/')) path = `${path}/`;
   return path;
 }
+
 export function getPageSeoEntry(pathname: string): PageSeoEntry | undefined {
   return PAGE_SEO[normalizeSeoPath(pathname)];
 }
+
 export function getPageH1(pathname: string): string | undefined {
   return getPageSeoEntry(pathname)?.h1;
 }
+
 export function getPageH2(pathname: string): string | undefined {
   return getPageSeoEntry(pathname)?.h2;
 }

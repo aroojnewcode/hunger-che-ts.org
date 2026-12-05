@@ -4,7 +4,7 @@ import path from 'node:path';
 const root = process.cwd();
 const dist = path.join(root, 'dist');
 const source = path.join(dist, 'sitemap-0.xml');
-const siteOrigin = 'https://getrobruncheats.net';
+const siteOrigin = 'https://hunger-cheats.org';
 const URLSET_NS = 'http://www.sitemaps.org/schemas/sitemap/0.9';
 
 if (!fs.existsSync(source)) {
@@ -51,7 +51,7 @@ function parseUrlBlock(block) {
 function canonicalLoc(loc) {
   const url = new URL(loc);
   url.protocol = 'https:';
-  url.hostname = 'getrobruncheats.net';
+  url.hostname = 'hunger-cheats.org';
   url.search = '';
   url.hash = '';
   let pathname = url.pathname;
@@ -147,6 +147,23 @@ fs.writeFileSync(path.join(dist, 'sitemap-index.xml'), indexXml, 'utf8');
 /** Legacy URL: index only (avoids duplicating every URL in a monolithic urlset + child files). */
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), indexXml, 'utf8');
 writeUrlset(path.join(dist, 'sitemap-0.xml'), entries);
+
+/** Mirror into public/ so static deploys always ship crawlable sitemaps (even if build pipeline skips a step). */
+const publicDir = path.join(root, 'public');
+const sitemapFiles = [
+  'sitemap-index.xml',
+  'sitemap.xml',
+  'sitemap-0.xml',
+  'sitemap-pages.xml',
+  'sitemap-blog.xml',
+  'sitemap-forum.xml',
+];
+for (const name of sitemapFiles) {
+  const from = path.join(dist, name);
+  if (fs.existsSync(from)) {
+    fs.copyFileSync(from, path.join(publicDir, name));
+  }
+}
 
 console.log(
   `Sitemap finalized: ${entries.length} unique URLs (${pageEntries.length} pages, ${blogEntries.length} blog, ${forumEntries.length} forum)`,

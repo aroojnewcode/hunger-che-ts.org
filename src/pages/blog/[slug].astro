@@ -65,10 +65,10 @@ function linkify(text: string): string {
       const normalized = normalizeInternalPath(href);
       return `<a href="${normalized}">${label}</a>`;
     })
-    .replace(/(https:\/\/(?:getrobruncheats\.net|www\.getrobruncheats\.net)[^\s.,;)]*)/g, (_match, url: string) => {
+    .replace(/(https:\/\/(?:hunger-cheats\.org|www\.hunger-cheats\.org|getrobruncheats\.net|www\.getrobruncheats\.net)[^\s.,;)]*)/g, (_match, url: string) => {
       const path = url.replace(/^https:\/\/(?:www\.)?getrobruncheats\.net/, '');
       const normalized = normalizeInternalPath(path);
-      const href = normalized.startsWith('http') ? normalized : `https://getrobruncheats.net${normalized}`;
+      const href = normalized.startsWith('http') ? normalized : `https://hunger-cheats.org${normalized}`;
       return `<a href="${href}">${url}</a>`;
     });
 }
@@ -104,7 +104,7 @@ const jsonLd = [
     image: post.image,
     datePublished: published,
     dateModified: modified,
-    authorName: post.author ?? 'ROB RUN Cheats Editorial',
+    authorName: post.author ?? 'Hunger Cheats Editorial',
   }),
   breadcrumbSchema(breadcrumbs),
   ...(postFaqs?.length ? [faqPageSchema(postFaqs)] : []),
@@ -143,7 +143,7 @@ const jsonLd = [
           <figure class="blog-article__hero">
             <ResponsiveImage
               src={post.image}
-              alt={post.imageAlt ?? `${post.title} — ROB RUN Cheats ESP and soft aim gameplay screenshot`}
+              alt={post.imageAlt ?? `${post.title} — Hunger Cheats ESP and soft aim gameplay screenshot`}
               width={960}
               height={540}
               loading="eager"
@@ -152,7 +152,7 @@ const jsonLd = [
               class="w-full object-cover"
             />
             <figcaption class="sr-only">
-              {post.imageAlt ?? `ROB RUN cheats gameplay screenshot for ${post.title}. Shop Lite or Pro at getrobruncheats.net.`}
+              {post.imageAlt ?? `Hunger Cheats gameplay screenshot for ${post.title}. Shop Lite or Pro at hunger-cheats.org.`}
             </figcaption>
           </figure>
 
@@ -172,7 +172,7 @@ const jsonLd = [
             <p class="blog-article__context">{contextNote}</p>
             <p class="blog-article__byline">
               <Icon name="users" size={14} />
-              {post.author ?? 'ROB RUN Cheats Editorial'}
+              {post.author ?? 'Hunger Cheats Editorial'}
               <span class="text-muted-foreground"> · Last verified {STATUS_VERIFIED_ISO}</span>
             </p>
           </header>
@@ -256,7 +256,7 @@ const jsonLd = [
           <p class="blog-article__outro">{editorOutro}</p>
 
           <nav class="blog-article__actions" aria-label="Continue reading">
-            <Button as="a" href={checkoutPath('robRun')} variant="primary" aria-label={t.ui.checkoutAria}>
+            <Button as="a" href={checkoutPath('hungerCheats')} variant="primary" aria-label={t.ui.checkoutAria}>
               Finish article checkout
               <Icon name="arrowRight" size={17} />
             </Button>

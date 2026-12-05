@@ -18,20 +18,20 @@ function fromMedia(asset: MediaAsset): GameplayImage {
   };
 }
 
-/** Product galleries — only approved 2026 Supabase ROB RUN captures (no legacy RDR stills). */
+/** Product galleries — only approved 2026 Supabase HUNGER captures (no legacy RDR stills). */
 export const gameplayImages = {
-  espMapOverlay: fromMedia(mediaById('robrun-cheats-showcase')),
-  vehicleEsp: fromMedia(mediaById('robrun-skin-changer')),
-  combatOverlay: fromMedia(mediaById('robrun-police-garage')),
-  aimbotFov: fromMedia(mediaById('robrun-gameplay-heist')),
-  airEsp: fromMedia(mediaById('robrun-gameplay-pvp')),
-  groundEsp: fromMedia(mediaById('robrun-gameplay-rob2')),
-  mapOverlayIcon: fromMedia(mediaById('robrun-gameplay-hook')),
-  hackResults: fromMedia(mediaById('robrun-gameplay-pvp')),
-  menuVisuals: fromMedia(mediaById('robrun-cheats-showcase')),
-  menuWorld: fromMedia(mediaById('robrun-gameplay-heist')),
-  menuAimbot: fromMedia(mediaById('robrun-gameplay-hook')),
-  menuMisc: fromMedia(mediaById('robrun-police-garage')),
+  espMapOverlay: fromMedia(mediaById('hunger-cheats-showcase')),
+  vehicleEsp: fromMedia(mediaById('hunger-skin-changer')),
+  combatOverlay: fromMedia(mediaById('hunger-police-garage')),
+  aimbotFov: fromMedia(mediaById('hunger-gameplay-extraction')),
+  airEsp: fromMedia(mediaById('hunger-gameplay-pvp')),
+  groundEsp: fromMedia(mediaById('hunger-gameplay-rob2')),
+  mapOverlayIcon: fromMedia(mediaById('hunger-gameplay-hook')),
+  hackResults: fromMedia(mediaById('hunger-gameplay-pvp')),
+  menuVisuals: fromMedia(mediaById('hunger-cheats-showcase')),
+  menuWorld: fromMedia(mediaById('hunger-gameplay-extraction')),
+  menuAimbot: fromMedia(mediaById('hunger-gameplay-hook')),
+  menuMisc: fromMedia(mediaById('hunger-police-garage')),
 } as const satisfies Record<string, GameplayImage>;
 
 export type GameplayImageId = keyof typeof gameplayImages;
