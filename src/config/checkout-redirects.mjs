@@ -24,8 +24,7 @@ export const CHECKOUT_PATH_REDIRECTS = new Map([
   ['/go/ugc/', CHECKOUT_URLS.ugc],
   ['/go/cloud-dma', CHECKOUT_URLS.cloudDma],
   ['/go/cloud-dma/', CHECKOUT_URLS.cloudDma],
-  ['/go/rob-run', CHECKOUT_URLS.hungerCheats],
-  ['/go/rob-run/', CHECKOUT_URLS.hungerCheats],
+  // /go/rob-run/ → /go/hunger-cheats/ via PATH_REDIRECTS only (avoids duplicate CF _redirects).
 ]);
 
 export function resolveCheckoutPathRedirect(pathname) {

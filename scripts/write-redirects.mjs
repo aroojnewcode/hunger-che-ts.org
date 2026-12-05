@@ -53,7 +53,8 @@ function cfCheckoutRedirects() {
 }
 
 const pathRules = cfPathRedirects();
-const checkoutRules = cfCheckoutRedirects();
+const pathSources = new Set(pathRules.map(([from]) => from));
+const checkoutRules = cfCheckoutRedirects().filter(([from]) => !pathSources.has(from));
 const total = pathRules.length + checkoutRules.length;
 
 if (total > CF_REDIRECT_LIMIT) {
